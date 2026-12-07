@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Proyecto Cóndor</title>
+  <defs>
+    <linearGradient id="tileBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2b2e"/><stop offset="1" stop-color="#151517"/>
+    </linearGradient>
+    <linearGradient id="hi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F59792"/><stop offset="1" stop-color="#E4484A"/>
+    </linearGradient>
+    <linearGradient id="lo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9524F"/><stop offset="1" stop-color="#C21F26"/>
+    </linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B8232A"/><stop offset="1" stop-color="#8E151B"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="118" height="118" rx="28" fill="url(#tileBg)" stroke="#FFFFFF" stroke-opacity=".09"/>
+  <path d="M40 34 Q48 24 58 30 Q62 24 66 32 L60 36 Z" fill="url(#deep)"/>
+  <circle cx="54" cy="52" r="20" fill="url(#hi)"/>
+  <path d="M68 40 L86 46 Q96 50 94 62 Q93 66 90 66 Q90 58 84 57 L70 60 Z" fill="url(#lo)"/>
+  <circle cx="60" cy="46" r="3.4" fill="#18181a"/>
+  <rect x="32" y="76" width="48" height="12" rx="6" fill="#F4E9E6"/>
+</svg>
