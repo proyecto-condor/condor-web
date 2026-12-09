@@ -7,3 +7,4 @@ Componentes visuales sin lógica de negocio: botón, campo, tarjeta, aviso, tabl
 - Superficies, no bordes: nada de tarjetas con borde + sombra. Encabezados de tabla sin mayúsculas sostenidas.
 - Fuentes del sistema; sin Google Fonts.
 - Accesible: contraste AA, foco visible, todo usable con teclado y lector de pantalla.
+- `DefangedUrl`: muestra un sitio reportado siempre desactivado (`hxxps://…[.]…`) y **nunca** genera un `<a href>` al sitio malicioso (WS-5).

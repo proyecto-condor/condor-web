@@ -1,0 +1,98 @@
+import { describe, expect, it } from 'vitest';
+import { assertDefanged, buildSiteIndex, lookupSite, type SourceThreat } from './build-index';
+import { defang, normalizeDomain } from './normalize-query';
+
+function threat(overrides: Partial<SourceThreat> = {}): SourceThreat {
+  return {
+    id: 'cnd-2026-000001',
+    indicator: 'https://pago-emcali.com.co/login',
+    indicator_defanged: 'hxxps://pago-emcali[.]com[.]co/login',
+    domain: 'pago-emcali.com.co',
+    type: 'phishing',
+    brand_name: 'Emcali',
+    sector: 'utility',
+    country: 'CO',
+    status: 'reported',
+    first_seen: '2026-11-22',
+    reported_at: '2026-11-22',
+    channel: 'sms',
+    lure: 'Paga tu factura',
+    data_targeted: ['credentials'],
+    sources: [{ url: 'https://example.com/source' }],
+    ...overrides,
+  };
+}
+
+const build = (threats: SourceThreat[]) => buildSiteIndex(threats, normalizeDomain, defang);
+
+describe('buildSiteIndex', () => {
+  it('keeps one entry per domain and normalizes the host', () => {
+    const index = build([
+      threat(),
+      threat({ id: 'cnd-2026-000002', domain: 'WWW.Pago-Emcali.com.co' }),
+    ]);
+
+    expect(index).toHaveLength(1);
+    expect(index[0]?.domain).toBe('pago-emcali.com.co');
+  });
+
+  it('drops false positives', () => {
+    const index = build([threat(), threat({ id: 'cnd-2026-000003', domain: 'legit.example', status: 'false_positive' })]);
+
+    expect(index.map((entry) => entry.domain)).toEqual(['pago-emcali.com.co']);
+  });
+
+  it('prefers confirmed over reported for the same domain', () => {
+    const index = build([
+      threat({ status: 'reported' }),
+      threat({ id: 'cnd-2026-000004', status: 'confirmed' }),
+    ]);
+
+    expect(index[0]?.status).toBe('confirmed');
+  });
+
+  it('stores the indicator defanged and never as a clickable URL', () => {
+    const index = build([threat()]);
+
+    expect(index[0]?.indicatorDefanged).toBe('hxxps://pago-emcali[.]com[.]co/login');
+    expect(() => assertDefanged(index)).not.toThrow();
+  });
+
+  it('rejects an index whose defanged indicator is still clickable', () => {
+    expect(() =>
+      assertDefanged([
+        {
+          ...build([threat()])[0]!,
+          indicatorDefanged: 'https://pago-emcali.com.co',
+        },
+      ]),
+    ).toThrow(/defanged/);
+  });
+
+  it('sorts by domain', () => {
+    const index = build([
+      threat({ domain: 'zeta.example' }),
+      threat({ id: 'cnd-2026-000005', domain: 'alfa.example' }),
+    ]);
+
+    expect(index.map((entry) => entry.domain)).toEqual(['alfa.example', 'zeta.example']);
+  });
+});
+
+describe('lookupSite', () => {
+  const index = build([threat()]);
+
+  it('finds an exact domain', () => {
+    expect(lookupSite(index, 'pago-emcali.com.co', normalizeDomain)?.id).toBe('cnd-2026-000001');
+  });
+
+  it('finds the parent domain for a subdomain', () => {
+    expect(lookupSite(index, 'login.pago-emcali.com.co', normalizeDomain)?.domain).toBe(
+      'pago-emcali.com.co',
+    );
+  });
+
+  it('returns null when there is no report', () => {
+    expect(lookupSite(index, 'bancolombia.com', normalizeDomain)).toBeNull();
+  });
+});
