@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import DefangedUrl from '~/ds/components/DefangedUrl.vue';
-import { normalizeQuery } from '~/features/search/rules/normalize-query';
+import { defang, normalizeDomain } from '~/features/search/rules/normalize-query';
 
 const route = useRoute();
 const raw = String(route.query.enlace ?? '');
-const domain = raw === '' ? null : normalizeQuery(raw);
-const defanged = domain === null ? null : domain.replace(/\./g, '[.]');
+const domain = normalizeDomain(raw);
+const defanged = domain === null ? null : defang(domain);
+
+useSeoMeta({
+  title: 'Reportar un sitio · Proyecto Cóndor',
+  description: 'Reporta un sitio de fraude o malware para que Proyecto Cóndor lo bloquee para todos.',
+});
 </script>
 
 <template>
