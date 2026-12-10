@@ -7,6 +7,8 @@ const route = useRoute();
 const domain = String(route.params.dominio ?? '').toLowerCase();
 
 const { data: entry } = await useAsyncData(`site-${domain}`, async () => {
+  // The prerendered payload carries the entry; this keeps the whole index out of the client bundle.
+  if (!import.meta.server) return null;
   const index = (await import('~/features/search/data/sites.json')).default as SiteIndexEntry[];
   return index.find((candidate) => candidate.domain === domain) ?? null;
 });
