@@ -16,8 +16,6 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - uses: actions/setup-node@v4
         with:
@@ -47,13 +45,17 @@ jobs:
             echo "Sin cambios en el índice."
             exit 0
           fi
-          branch="chore/refresh-sites-$(date +%Y%m%d)"
+          branch="chore/refresh-sites"
           git config user.name "condor-bot"
           git config user.email "noreply@proyecto-condor.org"
           git checkout -b "$branch"
           git add app/features/search/data/sites.json
           git commit -m "chore: refresh site index from condor-datos"
-          git push -u origin "$branch"
+          git push --force -u origin "$branch"
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" != "0" ]; then
+            echo "El PR abierto ya quedó actualizado."
+            exit 0
+          fi
           gh pr create --base main --head "$branch" \
             --title "chore: refresh site index from condor-datos" \
             --body "Regenera el índice estático de fichas a partir de condor-datos/exports/threats.json."
