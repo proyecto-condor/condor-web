@@ -38,7 +38,7 @@ const reportHref = computed(() =>
         type="text"
         autocomplete="off"
         class="flex-1 rounded border border-graphite-soft px-3 py-2"
-        placeholder="pagos-emcali.st o pega el SMS"
+        placeholder="pagos-emcali[.]st o pega el SMS"
       />
       <button type="submit" class="rounded bg-condor px-4 py-2 font-semibold text-white">
         Buscar
