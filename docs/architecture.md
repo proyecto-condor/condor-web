@@ -36,7 +36,7 @@ infra/            deployment
 - **Rápido en un celular de gama baja con datos prepago.** Inicio, guías y fichas de sitios se generan estáticas; JavaScript mínimo ([ADR 0002](adr/0002-estatico-primero.md)).
 - **Los instaladores se sirven desde GitHub Releases**, con versión y SHA-256 visibles ([ADR 0003](adr/0003-instaladores-desde-github-releases.md)).
 - **Sin cookies de rastreo ni analítica de terceros.** Si hace falta medir, se cuentan visitas en el servidor, sin identificar a nadie.
-- **Las fichas de sitios son indexables** (`/sitio/[dominio]`): quien busque en Google "¿es seguro pagos-emcali.st?" debe encontrar a Cóndor.
-- **Nunca un enlace clicable a un sitio malicioso.** Toda URL reportada se muestra desactivada (`hxxps://…[.]st`).
+- **Las fichas de sitios son indexables** (`/sitio/[dominio]`): quien busque en Google "¿es seguro pagos-emcali.st?" debe encontrar a Cóndor. Se generan en el build desde un snapshot versionado de `condor-datos` (`app/features/search/data/sites.json`); el workflow `refresh-sites` lo regenera cada día.
+- **Nunca un enlace clicable a un sitio malicioso.** Toda URL reportada se muestra desactivada (`hxxps://…[.]st`), vía `DefangedUrl`; el único enlace externo de una ficha es a la fuente pública.
 
 Las reglas para escribir código están en [`CLAUDE.md`](../CLAUDE.md).
