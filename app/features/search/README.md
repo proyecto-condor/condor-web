@@ -4,9 +4,10 @@ El visitante escribe un dominio o pega un enlace y sabe al instante si Cóndor l
 
 ## Reglas (`rules/`)
 
-- `normalize-query.ts`: de lo que pegó el usuario (URL, texto de un SMS, dominio desactivado) a un dominio normalizado; también `defang`.
-- `build-index.ts`: construye el índice estático desde los registros de `condor-datos` (un registro por dominio, sin `false_positive`), lo busca por dominio y subdominio, y verifica que ningún indicador quede clicable.
-- `verdict-copy.ts`: qué mensaje mostrar según el estado (`reported`/`confirmed` → "Fraude reportado", `down` → "Caído", ausente → "Sin reportes").
+- `normalize-query.ts`: de lo que pegó el usuario (URL, texto de un SMS, dominio desactivado) a los dominios candidatos, normalizados (en un SMS se prueban todos); también `defang`.
+- `build-index.ts`: construye el índice estático desde los registros de `condor-datos` (un registro por dominio; un `false_positive` queda como `legitimate` y gana sobre cualquier reporte, sin ficha propia), lo busca por dominio y subdominio, y verifica que ningún indicador quede clicable ni que una fuente use otro esquema que `https`.
+- `verdict-copy.ts`: qué mensaje mostrar según el estado (`reported`/`confirmed` → "Fraude reportado", `down` → "Caído", `legitimate` → "Legítimo", ausente → "Sin reportes", texto sin dominio → "No encontramos un enlace").
+- `field-labels.ts`: canal y datos pedidos en español claro, nunca el valor crudo del esquema.
 
 ## Datos
 

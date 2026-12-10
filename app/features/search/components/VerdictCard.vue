@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import DefangedUrl from '~/ds/components/DefangedUrl.vue';
+import SourceLinks from '~/features/search/components/SourceLinks.vue';
 import type { SiteIndexEntry } from '~/features/search/rules/build-index';
+import { channelLabel, dataTargetedLabel } from '~/features/search/rules/field-labels';
 import { correctionNotice, verdictFor } from '~/features/search/rules/verdict-copy';
 
 const props = defineProps<{ entry: SiteIndexEntry }>();
@@ -46,11 +48,11 @@ const correction = computed(() => correctionNotice(props.entry));
       </div>
       <div>
         <dt class="text-sm text-graphite-soft">Cómo llega</dt>
-        <dd>{{ entry.channel }}</dd>
+        <dd>{{ channelLabel(entry.channel) }}</dd>
       </div>
       <div>
         <dt class="text-sm text-graphite-soft">Qué pide</dt>
-        <dd>{{ entry.dataTargeted?.join(', ') ?? 'No informado por la fuente' }}</dd>
+        <dd>{{ dataTargetedLabel(entry.dataTargeted) }}</dd>
       </div>
       <div class="sm:col-span-2">
         <dt class="text-sm text-graphite-soft">Gancho</dt>
@@ -60,13 +62,7 @@ const correction = computed(() => correctionNotice(props.entry));
 
     <div v-if="entry.sourceUrls.length > 0" class="rounded-lg bg-surface p-4">
       <h2 class="text-sm font-semibold text-graphite-soft">Fuentes</h2>
-      <ul class="mt-1 space-y-1">
-        <li v-for="source in entry.sourceUrls" :key="source">
-          <a :href="source" rel="noopener nofollow" target="_blank" class="underline">
-            {{ source }}
-          </a>
-        </li>
-      </ul>
+      <SourceLinks :urls="entry.sourceUrls" class="mt-1" />
     </div>
 
     <p v-if="correction" class="text-sm text-graphite-soft">{{ correction }}</p>

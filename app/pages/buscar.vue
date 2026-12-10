@@ -1,26 +1,33 @@
 <script setup lang="ts">
 import DefangedUrl from '~/ds/components/DefangedUrl.vue';
-import { lookupSite, type SiteIndexEntry } from '~/features/search/rules/build-index';
-import { defang, normalizeQuery } from '~/features/search/rules/normalize-query';
-import { verdictFor } from '~/features/search/rules/verdict-copy';
+import SourceLinks from '~/features/search/components/SourceLinks.vue';
+import { hasSitePage, lookupSite, type SiteIndexEntry } from '~/features/search/rules/build-index';
+import { channelLabel, dataTargetedLabel } from '~/features/search/rules/field-labels';
+import { defang, extractDomains } from '~/features/search/rules/normalize-query';
+import { searchVerdict } from '~/features/search/rules/verdict-copy';
+
+useSeoMeta({
+  title: '¿Es seguro este enlace? · Proyecto Cóndor',
+  description: 'Pega un enlace o un SMS y mira si Proyecto Cóndor lo tiene reportado como fraude.',
+});
 
 const query = ref('');
 const searched = ref(false);
+const domains = ref<string[]>([]);
 const result = ref<SiteIndexEntry | null>(null);
-const normalized = ref<string | null>(null);
 
 async function search(): Promise<void> {
   const index = (await import('~/features/search/data/sites.json')).default as SiteIndexEntry[];
-  const domain = normalizeQuery(query.value);
-  normalized.value = domain;
-  result.value = lookupSite(index, query.value, normalizeQuery);
+  domains.value = extractDomains(query.value);
+  result.value = lookupSite(index, domains.value);
   searched.value = true;
 }
 
-const verdict = computed(() => (searched.value ? verdictFor(result.value) : null));
-const reportHref = computed(() =>
-  normalized.value === null ? '/reportar' : `/reportar?enlace=${encodeURIComponent(defang(normalized.value))}`,
-);
+const verdict = computed(() => (searched.value ? searchVerdict(domains.value, result.value) : null));
+const reportHref = computed(() => {
+  const domain = domains.value[0];
+  return domain === undefined ? '/reportar' : `/reportar?enlace=${encodeURIComponent(defang(domain))}`;
+});
 </script>
 
 <template>
@@ -55,16 +62,21 @@ const reportHref = computed(() =>
         <p class="mt-1">{{ verdict.detail }}</p>
       </div>
 
-      <div v-if="result" class="rounded-lg bg-surface p-4">
+      <div v-if="result && hasSitePage(result)" class="space-y-2 rounded-lg bg-surface p-4">
         <p>
-          Marca: <strong>{{ result.brandName ?? 'No informada' }}</strong> ·
-          Desde {{ result.firstSeen }} · Canal {{ result.channel }}
+          Marca: <strong>{{ result.brandName ?? 'No informada' }}</strong> · Desde
+          {{ result.firstSeen }} · Llega por {{ channelLabel(result.channel) }}
         </p>
-        <p v-if="result.lure" class="mt-1">{{ result.lure }}</p>
-        <p class="mt-2">
+        <p>Qué pide: {{ dataTargetedLabel(result.dataTargeted) }}</p>
+        <p v-if="result.lure">{{ result.lure }}</p>
+        <p>
           <DefangedUrl :value="result.indicatorDefanged" label="Sitio desactivado" />
         </p>
-        <NuxtLink :to="`/sitio/${result.domain}`" class="mt-2 inline-block underline">
+        <div v-if="result.sourceUrls.length > 0">
+          <h3 class="text-sm font-semibold text-graphite-soft">Fuente</h3>
+          <SourceLinks :urls="result.sourceUrls" />
+        </div>
+        <NuxtLink :to="`/sitio/${result.domain}`" class="inline-block underline">
           Ver la ficha completa
         </NuxtLink>
       </div>

@@ -23,10 +23,26 @@ const STATUS_COPY: Record<SiteStatus, Omit<Verdict, 'showReportCta'>> = {
     title: 'Caído',
     detail: 'Este sitio fue reportado y hoy no responde. Aun así, evita abrirlo.',
   },
+  legitimate: {
+    tone: 'safe',
+    title: 'Legítimo',
+    detail: 'Este sitio fue reportado por error y ya lo corregimos: es legítimo.',
+  },
 };
 
 export const NOT_FOUND_COPY =
   'No tenemos reportes de este sitio. Eso no garantiza que sea seguro: si te llegó por mensaje, desconfía.';
+
+export const NO_LINK_VERDICT: Verdict = {
+  tone: 'unknown',
+  title: 'No encontramos un enlace',
+  detail: 'Copia el enlace del mensaje y pégalo aquí.',
+  showReportCta: false,
+};
+
+export function searchVerdict(domains: readonly string[], entry: SiteIndexEntry | null): Verdict {
+  return domains.length === 0 ? NO_LINK_VERDICT : verdictFor(entry);
+}
 
 export function verdictFor(entry: SiteIndexEntry | null): Verdict {
   if (entry === null) {
@@ -42,9 +58,9 @@ export function verdictFor(entry: SiteIndexEntry | null): Verdict {
 }
 
 export function correctionNotice(entry: SiteIndexEntry | null): string | null {
-  return entry === null
+  return entry === null || entry.status === 'legitimate'
     ? null
-    : 'Si este sitio es legítimo, su dueño puede pedir la corrección en /apelar.';
+    : 'Si este sitio es legítimo, su dueño puede pedir que lo corrijamos.';
 }
 
 export function siteTitle(entry: SiteIndexEntry): string {

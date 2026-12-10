@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defang, normalizeDomain, normalizeQuery, reactivateDefanged } from './normalize-query';
+import { defang, extractDomains, normalizeDomain, reactivateDefanged } from './normalize-query';
 
 describe('normalizeDomain', () => {
   it('extracts the host from a URL', () => {
@@ -22,19 +22,33 @@ describe('normalizeDomain', () => {
   });
 });
 
-describe('normalizeQuery (WS-1)', () => {
+describe('extractDomains (WS-1)', () => {
   it('extracts a domain from pasted SMS text', () => {
-    expect(normalizeQuery('Hola, paga aquí https://pagos-emcali[.]st ya')).toBe('pagos-emcali.st');
+    expect(extractDomains('Hola, paga aquí https://pagos-emcali[.]st ya')).toEqual(['pagos-emcali.st']);
   });
 
   it('handles a bare domain, a URL and uppercase', () => {
-    expect(normalizeQuery('PAGOS-EMCALI.ST')).toBe('pagos-emcali.st');
-    expect(normalizeQuery('https://pagos-emcali.st/pagar')).toBe('pagos-emcali.st');
+    expect(extractDomains('PAGOS-EMCALI.ST')).toEqual(['pagos-emcali.st']);
+    expect(extractDomains('https://pagos-emcali.st/pagar')).toEqual(['pagos-emcali.st']);
   });
 
-  it('returns null when there is no domain in the text', () => {
-    expect(normalizeQuery('hola como estas')).toBeNull();
-    expect(normalizeQuery('')).toBeNull();
+  it('keeps every candidate when a sentence is glued to a dot', () => {
+    expect(extractDomains('EMCALI.Su factura vence hoy, pague en pagos-emcali.st')).toEqual([
+      'emcali.su',
+      'pagos-emcali.st',
+    ]);
+  });
+
+  it('puts the real host of a link first, past the userinfo trick and trailing punctuation', () => {
+    expect(extractDomains('Pague aquí: https://emcali.com.co@pagos-emcali.st/pago.')[0]).toBe(
+      'pagos-emcali.st',
+    );
+    expect(extractDomains('pague en pagos-emcali.st, hoy')).toEqual(['pagos-emcali.st']);
+  });
+
+  it('returns nothing when there is no domain in the text', () => {
+    expect(extractDomains('hola como estas')).toEqual([]);
+    expect(extractDomains('')).toEqual([]);
   });
 });
 

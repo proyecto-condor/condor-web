@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assertDefanged, buildSiteIndex, lookupSite, type SourceThreat } from './build-index';
+import { assertDefanged, buildSiteIndex, hasSitePage, lookupSite, type SourceThreat } from './build-index';
 import { defang, normalizeDomain } from './normalize-query';
 
 function threat(overrides: Partial<SourceThreat> = {}): SourceThreat {
@@ -36,10 +36,19 @@ describe('buildSiteIndex', () => {
     expect(index[0]?.domain).toBe('pago-emcali.com.co');
   });
 
-  it('drops false positives', () => {
-    const index = build([threat(), threat({ id: 'cnd-2026-000003', domain: 'legit.example', status: 'false_positive' })]);
+  it('marks a corrected false positive as legitimate, over any report of the same domain', () => {
+    const index = build([
+      threat({ status: 'confirmed' }),
+      threat({ id: 'cnd-2026-000003', status: 'false_positive' }),
+    ]);
 
-    expect(index.map((entry) => entry.domain)).toEqual(['pago-emcali.com.co']);
+    expect(index).toHaveLength(1);
+    expect(index[0]?.status).toBe('legitimate');
+    expect(hasSitePage(index[0]!)).toBe(false);
+  });
+
+  it('drops records with an unknown status', () => {
+    expect(build([threat({ status: 'draft' })])).toEqual([]);
   });
 
   it('prefers confirmed over reported for the same domain', () => {
@@ -97,16 +106,20 @@ describe('lookupSite', () => {
   const index = build([threat()]);
 
   it('finds an exact domain', () => {
-    expect(lookupSite(index, 'pago-emcali.com.co', normalizeDomain)?.id).toBe('cnd-2026-000001');
+    expect(lookupSite(index, ['pago-emcali.com.co'])?.id).toBe('cnd-2026-000001');
   });
 
   it('finds the parent domain for a subdomain', () => {
-    expect(lookupSite(index, 'login.pago-emcali.com.co', normalizeDomain)?.domain).toBe(
+    expect(lookupSite(index, ['login.pago-emcali.com.co'])?.domain).toBe(
       'pago-emcali.com.co',
     );
   });
 
+  it('tries every candidate until one is reported', () => {
+    expect(lookupSite(index, ['emcali.su', 'pago-emcali.com.co'])?.domain).toBe('pago-emcali.com.co');
+  });
+
   it('returns null when there is no report', () => {
-    expect(lookupSite(index, 'bancolombia.com', normalizeDomain)).toBeNull();
+    expect(lookupSite(index, ['bancolombia.com'])).toBeNull();
   });
 });

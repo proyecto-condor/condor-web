@@ -1,4 +1,4 @@
-export type SiteStatus = 'reported' | 'confirmed' | 'down';
+export type SiteStatus = 'reported' | 'confirmed' | 'down' | 'legitimate';
 
 export interface SiteIndexEntry {
   domain: string;
@@ -35,19 +35,19 @@ export interface SourceThreat {
   sources: { url: string }[];
 }
 
-const VISIBLE_STATUSES = new Set<SiteStatus>(['reported', 'confirmed', 'down']);
-
-function isVisible(status: string): status is SiteStatus {
-  return VISIBLE_STATUSES.has(status as SiteStatus);
-}
+const SITE_STATUS = new Map<string, SiteStatus>([
+  ['reported', 'reported'],
+  ['confirmed', 'confirmed'],
+  ['down', 'down'],
+  ['false_positive', 'legitimate'],
+]);
 
 function isHttpsUrl(value: string): boolean {
   return /^https:\/\//i.test(value);
 }
 
-function rank(status: SiteStatus): number {
-  return status === 'confirmed' ? 3 : status === 'down' ? 2 : 1;
-}
+// A corrected false positive outranks any report: blocking a legitimate site is the worst bug.
+const RANK: Record<SiteStatus, number> = { legitimate: 4, confirmed: 3, down: 2, reported: 1 };
 
 export function buildSiteIndex(
   threats: readonly SourceThreat[],
@@ -57,12 +57,13 @@ export function buildSiteIndex(
   const byDomain = new Map<string, SiteIndexEntry>();
 
   for (const threat of threats) {
-    if (!isVisible(threat.status)) continue;
+    const status = SITE_STATUS.get(threat.status);
+    if (status === undefined) continue;
     const domain = normalize(threat.domain);
     if (domain === null) continue;
 
     const existing = byDomain.get(domain);
-    if (existing !== undefined && rank(existing.status) >= rank(threat.status)) continue;
+    if (existing !== undefined && RANK[existing.status] >= RANK[status]) continue;
 
     byDomain.set(domain, {
       domain,
@@ -72,7 +73,7 @@ export function buildSiteIndex(
       sector: threat.sector,
       country: threat.country === 'EC' ? 'EC' : 'CO',
       type: threat.type === 'malware' ? 'malware' : 'phishing',
-      status: threat.status,
+      status,
       firstSeen: threat.first_seen,
       reportedAt: threat.reported_at,
       channel: threat.channel,
@@ -85,18 +86,21 @@ export function buildSiteIndex(
   return [...byDomain.values()].sort((left, right) => left.domain.localeCompare(right.domain));
 }
 
+export function hasSitePage(entry: SiteIndexEntry): boolean {
+  return entry.status !== 'legitimate';
+}
+
 export function lookupSite(
   index: readonly SiteIndexEntry[],
-  query: string,
-  normalize: (value: string) => string | null,
+  domains: readonly string[],
 ): SiteIndexEntry | null {
-  const domain = normalize(query);
-  if (domain === null) return null;
-
-  const exact = index.find((entry) => entry.domain === domain);
-  if (exact !== undefined) return exact;
-
-  return index.find((entry) => domain.endsWith(`.${entry.domain}`)) ?? null;
+  for (const domain of domains) {
+    const match =
+      index.find((entry) => entry.domain === domain) ??
+      index.find((entry) => domain.endsWith(`.${entry.domain}`));
+    if (match !== undefined) return match;
+  }
+  return null;
 }
 
 export function assertDefanged(index: readonly SiteIndexEntry[]): void {

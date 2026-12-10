@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SiteIndexEntry } from './build-index';
-import { correctionNotice, NOT_FOUND_COPY, siteTitle, verdictFor } from './verdict-copy';
+import { correctionNotice, NO_LINK_VERDICT, NOT_FOUND_COPY, searchVerdict, siteTitle, verdictFor } from './verdict-copy';
 
 function entry(overrides: Partial<SiteIndexEntry> = {}): SiteIndexEntry {
   return {
@@ -41,8 +41,26 @@ describe('verdictFor (WS-2, WS-3)', () => {
     expect(NOT_FOUND_COPY).toMatch(/no garantiza que sea seguro/i);
   });
 
+  it('shows "Legítimo" without a report CTA for a corrected false positive', () => {
+    const verdict = verdictFor(entry({ status: 'legitimate' }));
+
+    expect(verdict.title).toBe('Legítimo');
+    expect(verdict.showReportCta).toBe(false);
+  });
+
   it('does not offer the report CTA once a site has a report', () => {
     expect(verdictFor(entry()).showReportCta).toBe(false);
+  });
+});
+
+describe('searchVerdict', () => {
+  it('asks for a link, without a report CTA, when the text has no domain', () => {
+    expect(searchVerdict([], null)).toEqual(NO_LINK_VERDICT);
+    expect(NO_LINK_VERDICT.showReportCta).toBe(false);
+  });
+
+  it('says "Sin reportes" when a domain was found but is not listed', () => {
+    expect(searchVerdict(['bancolombia.com'], null).title).toBe('Sin reportes');
   });
 });
 
@@ -58,11 +76,12 @@ describe('siteTitle', () => {
 });
 
 describe('correctionNotice', () => {
-  it('points to the appeal page for a real record', () => {
-    expect(correctionNotice(entry())).toContain('/apelar');
+  it('tells the owner a correction is possible for a reported site', () => {
+    expect(correctionNotice(entry())).toMatch(/corrijamos/);
   });
 
-  it('is null when there is no record', () => {
+  it('is null when there is no record or it was already corrected', () => {
     expect(correctionNotice(null)).toBeNull();
+    expect(correctionNotice(entry({ status: 'legitimate' }))).toBeNull();
   });
 });

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import VerdictCard from '~/features/search/components/VerdictCard.vue';
-import type { SiteIndexEntry } from '~/features/search/rules/build-index';
+import { hasSitePage, type SiteIndexEntry } from '~/features/search/rules/build-index';
 import { siteTitle } from '~/features/search/rules/verdict-copy';
 
 const route = useRoute();
@@ -10,7 +10,7 @@ const { data: entry } = await useAsyncData(`site-${domain}`, async () => {
   // The prerendered payload carries the entry; this keeps the whole index out of the client bundle.
   if (!import.meta.server) return null;
   const index = (await import('~/features/search/data/sites.json')).default as SiteIndexEntry[];
-  return index.find((candidate) => candidate.domain === domain) ?? null;
+  return index.find((candidate) => candidate.domain === domain && hasSitePage(candidate)) ?? null;
 });
 
 const site = entry.value;

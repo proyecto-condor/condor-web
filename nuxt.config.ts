@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
-import type { SiteIndexEntry } from './app/features/search/rules/build-index';
+import { hasSitePage, type SiteIndexEntry } from './app/features/search/rules/build-index';
 
 function siteRoutes(): string[] {
   const raw = readFileSync(resolve(process.cwd(), 'app/features/search/data/sites.json'), 'utf8');
-  return (JSON.parse(raw) as SiteIndexEntry[]).map((entry) => `/sitio/${entry.domain}`);
+  return (JSON.parse(raw) as SiteIndexEntry[])
+    .filter(hasSitePage)
+    .map((entry) => `/sitio/${entry.domain}`);
 }
 
 export default defineNuxtConfig({
