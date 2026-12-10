@@ -4,20 +4,18 @@ import tailwindcss from '@tailwindcss/vite';
 import type { SiteIndexEntry } from './app/features/search/rules/build-index';
 
 function siteRoutes(): string[] {
-  try {
-    const raw = readFileSync(
-      resolve(process.cwd(), 'app/features/search/data/sites.json'),
-      'utf8',
-    );
-    return (JSON.parse(raw) as SiteIndexEntry[]).map((entry) => `/sitio/${entry.domain}`);
-  } catch {
-    return [];
-  }
+  const raw = readFileSync(resolve(process.cwd(), 'app/features/search/data/sites.json'), 'utf8');
+  return (JSON.parse(raw) as SiteIndexEntry[]).map((entry) => `/sitio/${entry.domain}`);
 }
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-09',
   devtools: { enabled: false },
+  hooks: {
+    listen() {
+      process.title = 'condor-web';
+    },
+  },
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [tailwindcss()],
