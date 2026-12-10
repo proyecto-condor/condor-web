@@ -41,6 +41,10 @@ function isVisible(status: string): status is SiteStatus {
   return VISIBLE_STATUSES.has(status as SiteStatus);
 }
 
+function isHttpsUrl(value: string): boolean {
+  return /^https:\/\//i.test(value);
+}
+
 function rank(status: SiteStatus): number {
   return status === 'confirmed' ? 3 : status === 'down' ? 2 : 1;
 }
@@ -74,7 +78,7 @@ export function buildSiteIndex(
       channel: threat.channel,
       lure: threat.lure,
       dataTargeted: threat.data_targeted,
-      sourceUrls: threat.sources.map((source) => source.url),
+      sourceUrls: threat.sources.map((source) => source.url).filter(isHttpsUrl),
     });
   }
 

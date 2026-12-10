@@ -51,6 +51,20 @@ describe('buildSiteIndex', () => {
     expect(index[0]?.status).toBe('confirmed');
   });
 
+  it('keeps only https source links so no other scheme becomes clickable', () => {
+    const index = build([
+      threat({
+        sources: [
+          { url: 'https://example.com/source' },
+          { url: 'javascript:alert(1)' },
+          { url: 'http://example.com/plain' },
+        ],
+      }),
+    ]);
+
+    expect(index[0]?.sourceUrls).toEqual(['https://example.com/source']);
+  });
+
   it('stores the indicator defanged and never as a clickable URL', () => {
     const index = build([threat()]);
 
