@@ -82,6 +82,7 @@ src/shared/                       site chrome (Nav, Footer, layout), paths and l
 src/landing/                      the home (one screen) and its data
 src/search/                       /search and /site/<domain>/: pages, components, rules/ (pure + tests), data/sites.json
 src/report/                       /report
+src/companies/                    /companies
 src/i18n/es.ts                    every visible string
 scripts/                          sites:sync (index + home counts from condor-datos), prerender
 ```

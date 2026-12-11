@@ -1,3 +1,5 @@
+import CompaniesPage from '@/companies/CompaniesPage'
+import { companiesMeta } from '@/companies/meta'
 import { es } from '@/i18n/es'
 import Home from '@/landing/Home'
 import { reportMeta } from '@/report/meta'
@@ -37,6 +39,8 @@ export function resolvePage(
       return { meta: searchMeta, nav: 'search', body: <SearchPage /> }
     case 'report':
       return { meta: reportMeta, nav: 'report', body: <ReportPage /> }
+    case 'companies':
+      return { meta: companiesMeta, nav: 'companies', body: <CompaniesPage /> }
     case 'site':
       return data.site?.domain === route.domain
         ? { meta: siteMeta(data.site), nav: null, body: <SitePage entry={data.site} /> }

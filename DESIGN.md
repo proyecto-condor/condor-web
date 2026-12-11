@@ -15,8 +15,8 @@ How Cóndor looks and feels. Adapted from Talkia's `DESIGN.md` ([ADR 0006](docs/
 
 One screen, no scroll (`h-dvh`, `overflow-hidden`). Little on screen, all of it moving, subtly:
 
-- The nav: mark + name on the left; the open data as gray text and the search as a white `SoftPill` on the right.
-- The headline in the display serif (`font-display`), centered, two lines ("Un · mundo · / sin · fraude."), with the official app icons of brands impersonated in the open data set between the words, full-bleed (the icon is the tile), cycling one slot after another (`landing/Headline.tsx`, icons in `public/impersonated/apps/`). Screen readers read the plain sentence (`aria-label`).
+- The nav: mark + name on the left; the companies page (which links the open data) as gray text and the search as a white `SoftPill` on the right.
+- The headline in the display serif (`font-display`), centered, two lines ("Un · mundo · / sin · fraude."), with the official app icons of brands impersonated in the open data set between the words, full-bleed (the icon is the tile), cycling one slot after another (`shared/IconHeadline.tsx`, icons in `public/impersonated/apps/`). Screen readers read the plain sentence (`aria-label`).
 - One `SoftPill` per kind of device, side by side: equal choices, none primary.
 - The phone rising from the bottom edge where Cóndor stops a fake SMS (`BlockScene live`, one CSS loop): a light frame, the sender's real mark, and the block card popping up mid-screen (never at the foot: the edge crops it). Its width follows the viewport height so the card always shows. Two more phones blurred behind it, floating out of phase.
 - From `lg`, two liquid-glass figures float over the blurred phones, counting up (`landing/Stat`, CSS `@property`), each with a bare colored glyph (no tile behind it): fraudulent sites, and frauds prevented once the apps report blocks (the impersonated brands until then). Real numbers only, from `shared/siteStats`; never estimates.
@@ -42,6 +42,8 @@ Label          value                           (Prop rows)
 - **Properties** (`ds/Props`): gray label `text-[14px] text-tertiary` (`w-[136px]` from `sm`), value `text-[15px]` ink, hairline between rows.
 - **Dates in words** ("22 de noviembre de 2026"), never `dd/mm/yyyy`. Numbers `tabular-nums`, formatted with `Intl` (`es-CO`).
 
+**`/companies`** speaks in the home's voice, since it is the other page that presents Cóndor: the icon headline, one `SoftPill` per thing a company can open (equal choices), and the two real counts in big figures.
+
 ## Malicious addresses
 
 - Always defanged (`hxxps://pagos-emcali[.]st`), monospace, never a link, not selectable (`ds/Defanged`). The only external links on a site page are its public sources, and only `https`.
@@ -66,13 +68,13 @@ Tokens in `@theme` (`src/index.css`); never a hex value in a component except th
 
 **Colors with meaning** (the only ones besides gray):
 
-| Meaning                               | Tokens                                                                                 |
-| ------------------------------------- | -------------------------------------------------------------------------------------- |
-| Fraud (reported, confirmed)           | `danger` `#ff3b30` dot · `danger-ink` text                                             |
-| Legitimate (corrected false positive) | `safe` dot · `safe-ink` text                                                           |
-| Down / no reports                     | gray dot · `secondary` text                                                            |
-| Brand                                 | `brand` — only the condor of the logo                                                  |
-| Impersonated brands                   | their real marks (`public/impersonated/`), only on the home (`landing/data/brands.ts`) |
+| Meaning                               | Tokens                                                                                          |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Fraud (reported, confirmed)           | `danger` `#ff3b30` dot · `danger-ink` text                                                      |
+| Legitimate (corrected false positive) | `safe` dot · `safe-ink` text                                                                    |
+| Down / no reports                     | gray dot · `secondary` text                                                                     |
+| Brand                                 | `brand` — only the condor of the logo                                                           |
+| Impersonated brands                   | their real marks (`public/impersonated/`), on the home and `/companies` (`shared/data/apps.ts`) |
 
 ## Type
 

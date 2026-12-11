@@ -12,7 +12,7 @@ Summary of each feature and its rules. Visitor-facing text is Spanish (`src/i18n
 | `/site/<domain>`     | Public, indexable page for a reported site                   | `search`        | implemented              |
 | `/report` (`?link=`) | Report a suspicious site                                     | `report`        | bridge to `condor-datos` |
 | `/appeal`            | Appeal a block                                               | `appeal`        | planned                  |
-| `/companies`         | Alerts for brands and providers                              | `subscriptions` | planned                  |
+| `/companies`         | Open data and alerts for brands and providers                | `subscriptions` | no alerts yet (WE-2)     |
 | `/data`              | Open data                                                    | `open-data`     | planned                  |
 | `/how-it-works`      | How Cóndor protects, no jargon                               | content         | planned                  |
 | `/learn`             | Guides: how to spot a scam                                   | content         | planned                  |
@@ -50,7 +50,7 @@ Minimal form: the suspicious link, how it arrived (SMS, WhatsApp, email, social)
 
 ## Subscriptions (companies)
 
-Page for brands, banks and providers: subscribe to a brand's alerts by email or webhook, with links to the open data.
+Page for brands, banks and providers (`src/companies/`): links to the open data today (WE-1, WE-3); subscribing to a brand's alerts by email or webhook (WE-2) waits for the backend. The per-brand JSON feed of WE-3 is not published by `condor-datos` yet, so the page doesn't link it.
 
 - Planned rule: `subscription-form.ts`, validation of email or webhook URL.
 - Backend: `POST /subscriptions/create`, `verify`, `delete`.

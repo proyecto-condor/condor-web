@@ -1,10 +1,17 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc", "import", "jsx-a11y"],
-  "categories": { "correctness": "error" },
+  "categories": {
+    "correctness": "error"
+  },
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
     "typescript/no-explicit-any": "error"
   },
   "ignorePatterns": ["dist", "dist-ssr"],
@@ -33,7 +40,7 @@
           {
             "patterns": [
               {
-                "group": ["@/landing/*", "@/search/*", "@/report/*"],
+                "group": ["@/landing/*", "@/search/*", "@/report/*", "@/companies/*"],
                 "message": "shared/ never imports an area"
               }
             ]
@@ -49,7 +56,7 @@
           {
             "patterns": [
               {
-                "group": ["@/search/*", "@/report/*"],
+                "group": ["@/search/*", "@/report/*", "@/companies/*"],
                 "message": "areas never import each other: move what both need to shared/"
               }
             ]
@@ -65,7 +72,7 @@
           {
             "patterns": [
               {
-                "group": ["@/landing/*", "@/report/*"],
+                "group": ["@/landing/*", "@/report/*", "@/companies/*"],
                 "message": "areas never import each other: move what both need to shared/"
               }
             ]
@@ -81,7 +88,23 @@
           {
             "patterns": [
               {
-                "group": ["@/landing/*", "@/search/*"],
+                "group": ["@/landing/*", "@/search/*", "@/companies/*"],
+                "message": "areas never import each other: move what both need to shared/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/companies/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/landing/*", "@/search/*", "@/report/*"],
                 "message": "areas never import each other: move what both need to shared/"
               }
             ]
