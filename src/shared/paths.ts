@@ -3,6 +3,7 @@ export const PATHS = {
   home: '/',
   search: '/search',
   report: '/report',
+  companies: '/companies',
   // trailing slash: a domain has dots, and without it static hosts read the last label as a file extension
   site: (domain: string) => `/site/${domain}/`,
 } as const
@@ -14,6 +15,9 @@ const GITHUB = 'https://github.com/proyecto-condor'
 
 export const LINKS = {
   openData: `${GITHUB}/condor-datos`,
+  blocklist: `${GITHUB}/condor-datos/blob/main/exports/domains.txt`,
+  records: `${GITHUB}/condor-datos/blob/main/exports/threats.json`,
+  brandFiles: `${GITHUB}/condor-datos/tree/main/brands`,
   reportIssue: `${GITHUB}/condor-datos/issues/new?template=nuevo-caso.yml`,
   code: GITHUB,
   security: `${GITHUB}/condor-web/blob/main/SECURITY.md`,

@@ -21,6 +21,7 @@ export default function Footer() {
       [
         [PATHS.search, n.search],
         [PATHS.report, n.report],
+        [PATHS.companies, n.companies],
         [LINKS.appsReleases, n.phone],
         [LINKS.desktopReleases, n.computer],
       ],

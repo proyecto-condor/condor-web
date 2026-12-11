@@ -3,7 +3,7 @@ import Logo from '@/ds/Logo'
 import SoftPill from '@/ds/SoftPill'
 import { LINKS, PATHS } from './paths'
 
-export type NavPage = 'home' | 'search' | 'report' | null
+export type NavPage = 'home' | 'search' | 'report' | 'companies' | null
 
 /**
  * The top bar, quiet: the mark and the name on the left; on the right the open data as gray text and the search as a

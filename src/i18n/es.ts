@@ -8,6 +8,7 @@ export const es = {
   nav: {
     search: 'Revisar un enlace',
     report: 'Reportar',
+    companies: 'Empresas',
     openData: 'Datos abiertos',
     phone: 'Celular',
     computer: 'Computador',
@@ -162,6 +163,22 @@ export const es = {
     site: 'Sitio a reportar',
     cta: 'Reportar en la base abierta',
     privacy: 'No pongas datos personales: ni tuyos ni de nadie.',
+  },
+
+  companiesPage: {
+    meta: {
+      title: 'Para empresas · Proyecto Cóndor',
+      description:
+        'Datos abiertos y gratuitos sobre sitios que suplantan marcas en Colombia y Ecuador, para bancos, empresas y proveedores de internet.',
+    },
+    title: ['Para empresas'],
+    line: 'Mira qué sitios suplantan marcas y bloquéalos. Es gratis.',
+    cta: 'Ver la lista de bloqueo',
+    rows: {
+      records: { label: 'Investigar', link: 'Registros completos con sus fuentes' },
+      brand: { label: 'Tu marca', link: 'Dominios oficiales y contacto registrados' },
+      alerts: { label: 'Alertas', value: 'Por correo o webhook, próximamente' },
+    },
   },
 
   notFound: {

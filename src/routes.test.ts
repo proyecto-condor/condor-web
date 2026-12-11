@@ -7,6 +7,7 @@ describe('parseRoute', () => {
     expect(parseRoute('/search')).toEqual({ page: 'search' })
     expect(parseRoute('/search/')).toEqual({ page: 'search' })
     expect(parseRoute('/report')).toEqual({ page: 'report' })
+    expect(parseRoute('/companies')).toEqual({ page: 'companies' })
   })
 
   it('reads the domain of a site page in lowercase', () => {
