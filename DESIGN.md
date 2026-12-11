@@ -48,7 +48,7 @@ Label          value                           (Prop rows)
 
 ## Logo
 
-One SVG (`ds/Logo`): the word _Cóndor_ in a book serif (Instrument Serif, outlined), with a condor gliding as the accent of its "ó", in `brand` red. No tile, no box behind it. The letters take the text color (ink on light, white on dark); `mono` paints the condor too (watermarks). The favicon (`public/logo.svg`) is the "ó" alone. Redraw both with `scripts/logo/draw.py`.
+One SVG (`ds/Logo`): the word _Cóndor_ in a book serif (Instrument Serif, outlined), with a condor gliding as the accent of its "ó", in `brand` red. No tile, no box behind it. The letters take the text color (ink on light, white on dark); `mono` paints the condor too (watermarks). The favicon (`public/logo.svg`) is the "ó" alone. Redraw both with `scripts/logo/draw.py`. Every variant, the GitHub banners and the social pieces: the brand kit in `brands/` (`scripts/brand/build.py`).
 
 ## Color
 

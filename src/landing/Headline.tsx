@@ -1,54 +1,53 @@
 import { useEffect, useState } from 'react'
 import { es } from '@/i18n/es'
-import { BRANDS } from './data/brands'
+import { APPS } from './data/brands'
+
+/** How many lines (and icons) the headline has; `APPS.length` must not divide by it so the three always differ */
+const SLOTS = 3
 
 /**
- * Each impersonated brand takes the "a" of "fraude" in turn: its real mark pops in on a white tile and a red ✕ stamps
- * it, then the next. Starts on the first brand both prerendered and hydrated; the cycle begins after.
+ * One app icon set in the line like a word, full-bleed. When `tick` changes the next icon pops in, each slot a beat
+ * after the previous one (`delay`).
  */
-function FraudTile() {
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(() => setI((n) => (n + 1) % BRANDS.length), 2400)
-    return () => clearInterval(id)
-  }, [])
-  const brand = BRANDS[i] ?? BRANDS[0]!
+function AppSlot({ tick, slot }: { tick: number; slot: number }) {
+  const app = APPS[(tick * SLOTS + slot) % APPS.length]!
   return (
-    <span
-      key={i}
-      className="relative mx-[0.03em] inline-grid h-[0.7em] w-[0.7em] animate-tile-in place-items-center rounded-[0.19em] bg-white align-[-0.02em] shadow-[0_0_0_0.012em_rgba(0,0,0,.08),0_0.06em_0.16em_-0.04em_rgba(0,0,0,.3)] motion-reduce:animate-none"
-    >
-      <img src={brand.logo} alt="" className="h-[78%] w-[78%] object-contain" />
-      <svg
-        viewBox="0 0 24 24"
-        className="absolute -right-[0.14em] -bottom-[0.12em] h-[0.36em] w-[0.36em] animate-stamp motion-reduce:animate-none"
-      >
-        <circle cx="12" cy="12" r="11" fill="var(--color-danger)" stroke="#fff" strokeWidth="2" />
-        <path d="m8 8 8 8M16 8l-8 8" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-      </svg>
+    <span className="relative mx-[0.16em] inline-block h-[0.8em] w-[0.8em] align-[-0.06em]">
+      <img
+        key={tick}
+        src={app.icon}
+        alt=""
+        style={{ animationDelay: `${slot * 140}ms` }}
+        className="absolute inset-0 h-full w-full animate-tile-in rounded-[0.2em] object-cover shadow-[0_0_0_0.01em_rgba(0,0,0,.08),0_0.05em_0.14em_-0.04em_rgba(0,0,0,.35)] motion-reduce:animate-none"
+      />
     </span>
   )
 }
 
 /**
- * "Un mundo sin fraude", where the "a" of "fraude" is played by the brand fraud impersonates, stamped out. Screen
- * readers read the plain sentence.
+ * "Un mundo sin fraude para todos", three lines with the official app icon of an impersonated brand between the two
+ * words of each, cycling (Mobbin-like). Starts on the same icons prerendered and hydrated; the cycle begins after.
+ * Screen readers read the plain sentence.
  */
 export default function Headline() {
+  const [tick, setTick] = useState(0)
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setTick((n) => n + 1), 2600)
+    return () => clearInterval(id)
+  }, [])
   return (
     <h1
       aria-label={es.home.title}
-      className="text-center font-display text-[clamp(2.9rem,min(8.5vw,10vh),6rem)] leading-[1.02] tracking-[-0.035em] text-ink"
+      className="text-center font-display text-[clamp(2.6rem,min(7.6vw,8.4vh),5.6rem)] leading-[1.04] tracking-[-0.035em] text-ink"
     >
-      <span aria-hidden className="block">
-        Un mundo
-      </span>
-      <span aria-hidden className="block">
-        sin fr
-        <FraudTile />
-        ude
-      </span>
+      {es.home.lines.map(([before, after], slot) => (
+        <span key={slot} aria-hidden className="block whitespace-nowrap">
+          {before}
+          <AppSlot tick={tick} slot={slot} />
+          {after}
+        </span>
+      ))}
     </h1>
   )
 }

@@ -26,7 +26,13 @@ export const es = {
       description:
         'Cóndor bloquea sitios de phishing y malware en tu celular o computador. Gratis, sin cuentas y sin ver lo que navegas.',
     },
-    title: 'Un mundo sin fraude',
+    title: 'Un mundo sin fraude para todos',
+    // The headline's three lines: an app icon sits between the two words of each
+    lines: [
+      ['Un', 'mundo'],
+      ['sin', 'fraude'],
+      ['para', 'todos.'],
+    ],
     stats: {
       sites: 'sitios fraudulentos',
       prevented: 'fraudes prevenidos',
