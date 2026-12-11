@@ -170,14 +170,13 @@ export const es = {
       description:
         'Datos abiertos y gratuitos sobre sitios que suplantan marcas en Colombia y Ecuador, para bancos, empresas y proveedores de internet.',
     },
-    title: ['Para empresas'],
+    title: 'Cuida tu marca',
+    lines: ['Cuida {} tu', '{} marca.'],
     line: 'Mira qué sitios suplantan marcas y bloquéalos. Es gratis.',
-    cta: 'Ver la lista de bloqueo',
-    rows: {
-      records: { label: 'Investigar', link: 'Registros completos con sus fuentes' },
-      brand: { label: 'Tu marca', link: 'Dominios oficiales y contacto registrados' },
-      alerts: { label: 'Alertas', value: 'Por correo o webhook, próximamente' },
-    },
+    blocklist: 'Lista de bloqueo',
+    records: 'Registros completos',
+    brand: 'Tu marca',
+    alerts: 'Alertas por correo o webhook: próximamente.',
   },
 
   notFound: {
