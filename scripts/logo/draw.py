@@ -53,8 +53,13 @@ def shift(d,dx,dy):
     nums=iter(re.findall(r'-?\d+(?:\.\d+)?',d))
     out=[];
     toks=re.findall(r'[A-Za-z]|-?\d+(?:\.\d+)?',d); i=0; xy=0
+    cmd=''
     for t in toks:
-        if t.isalpha(): out.append(t); xy=0
+        if t.isalpha(): out.append(t); xy=0; cmd=t
+        elif cmd in 'Vv':  # one y
+            out.append(f'{float(t)+dy:.0f}')
+        elif cmd in 'Hh':  # one x
+            out.append(f'{float(t)+dx:.0f}')
         else:
             v=float(t)+(dx if xy==0 else dy); xy^=1; out.append(f'{v:.0f}')
     return re.sub(r' ?([A-Za-z]) ?',r'\1',' '.join(out))
