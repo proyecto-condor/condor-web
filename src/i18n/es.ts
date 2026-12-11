@@ -9,7 +9,6 @@ export const es = {
     search: 'Revisar un enlace',
     report: 'Reportar',
     companies: 'Empresas',
-    openData: 'Datos abiertos',
     phone: 'Celular',
     computer: 'Computador',
     menu: 'Secciones',

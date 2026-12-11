@@ -1,13 +1,13 @@
 import { es } from '@/i18n/es'
 import Logo from '@/ds/Logo'
 import SoftPill from '@/ds/SoftPill'
-import { LINKS, PATHS } from './paths'
+import { PATHS } from './paths'
 
 export type NavPage = 'home' | 'search' | 'report' | 'companies' | null
 
 /**
- * The top bar, quiet: the mark and the name on the left; on the right the open data as gray text and the search as a
- * white pill (the one thing anyone can do here today).
+ * The top bar, quiet: the mark and the name on the left; on the right the companies page as gray text and the search
+ * as a white pill (the one thing anyone can do here today).
  */
 export default function Nav({ page }: { page: NavPage }) {
   const t = es.nav
@@ -24,10 +24,11 @@ export default function Nav({ page }: { page: NavPage }) {
         </a>
         <nav aria-label={t.menu} className="flex items-center gap-6">
           <a
-            href={LINKS.openData}
-            className="hidden rounded-md text-[14px] font-medium text-secondary outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-black/20 sm:inline"
+            href={PATHS.companies}
+            aria-current={page === 'companies' ? 'page' : undefined}
+            className="rounded-md text-[14px] font-medium text-secondary outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-black/20"
           >
-            {t.openData}
+            {t.companies}
           </a>
           {page !== 'search' && (
             <SoftPill size="sm" href={PATHS.search}>
