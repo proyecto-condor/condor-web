@@ -4,7 +4,7 @@ Rules for anyone (human or AI) writing code in this repo.
 
 ## Project in one paragraph
 
-Proyecto Cóndor ("un mundo sin fraude") blocks phishing sites and malware downloads for ordinary people in Colombia and Ecuador, invisibly and for free, and reports every threat so it goes down for everyone. Five repos: `condor-backend` (detect, analyze, distribute, report), `condor-apps` (Android/iOS + shared Rust core), `condor-desktop` (Windows/macOS/Linux), `condor-web` (site: downloads, search, report), `condor-datos` (open threat data). Read `README.md`, then `docs/architecture.md`, then the spec in `docs/specs/` before any change.
+Proyecto Cóndor ("un mundo sin fraude") blocks phishing sites and malware downloads for ordinary people in Colombia and Ecuador, invisibly and for free, and reports every threat so it goes down for everyone. Five repos: `condor-backend` (detect, analyze, distribute, report), `condor-apps` (Android/iOS + shared Rust core), `condor-desktop` (Windows/macOS/Linux), `condor-web` (site: downloads, search, report), `condor-datos` (open threat data). Read `README.md`, then `docs/architecture.md`, `DESIGN.md`, the ADRs in `docs/adr/` and the spec in `docs/specs/` before any change.
 
 ## Non-negotiables
 
@@ -16,9 +16,8 @@ Proyecto Cóndor ("un mundo sin fraude") blocks phishing sites and malware downl
 
 ## Language
 
-- Code, identifiers, file names, comments, commit messages, branch names and PR titles: **English**.
-- Docs (`README`, `docs/`), issues, PR descriptions and user-facing text: **neutral Spanish**.
-- When you touch a file with Spanish identifiers, translate them.
+- **Everything in English**: code, identifiers, file names, comments, commits, branches, PR titles and descriptions, docs (`README`, `docs/`, ADRs, `DESIGN.md`), routes.
+- **Only exception: what visitors read**, in neutral Spanish, all of it in `src/i18n/es.ts` (one locale). Zero visible strings in JSX or data.
 
 ## Design rules
 
@@ -43,7 +42,7 @@ Proyecto Cóndor ("un mundo sin fraude") blocks phishing sites and malware downl
 
 ## Comments and docs
 
-- Avoid comments. Write one only for a non-obvious *why* (an external fact the code can't show), in 1–2 lines. No history, no ticket narratives, no restating the code.
+- Avoid comments. Write one only for a non-obvious _why_ (an external fact the code can't show), in 1–2 lines. No history, no ticket narratives, no restating the code.
 - Every planned or real folder has a `README.md` with its purpose and rules. Keep it true.
 - A change to a concept updates its doc (`docs/`, folder README, ADR) **in the same PR**.
 - Decisions go in `docs/adr/NNNN-*.md`. Read the ADRs of an area before touching it.
@@ -70,34 +69,41 @@ Proyecto Cóndor ("un mundo sin fraude") blocks phishing sites and malware downl
 
 ## Stack
 
-Nuxt (Vue 3 + TypeScript strict, no `any`), Tailwind v4 with tokens in `@theme`, Zod for forms, Vitest for rules (`*.spec.ts` next to the code), Playwright + axe for e2e, oxlint. `pnpm` only. TS everywhere, including configs and scripts.
+Vite + React 19 + TypeScript (strict, no `any`), Tailwind v4 with tokens in `@theme`, prerendered to static HTML ([ADR 0001](docs/adr/0001-react-vite-prerendered.md)). oxlint + oxfmt, `tsc -b`, Vitest (`*.test.ts` next to the code) ([ADR 0005](docs/adr/0005-tooling.md)). `pnpm` only. TS everywhere, including configs and scripts.
 
-## Structure (see `docs/architecture.md`)
+## Structure (`@/` = `src/`; see `docs/architecture.md`)
 
 ```
-app/pages/        one page per route; composes features and ds, no business logic
-app/features/     <feature>/{components,services,rules}: downloads, search, report, appeal, subscriptions, open-data
-app/ds/           design system, no business logic
-app/api/          typed client for condor-backend (one file per backend context)
-app/lib/          pure utilities with specs
-app/i18n/         es.ts is the source; zero visible strings hardcoded in components
-content/          Markdown guides and legal texts
+src/main.tsx · entry-server.tsx   client hydration · prerender render
+src/routes.ts                     path → route
+src/resolvePage.tsx               composition root: route → page, meta, layout (the only file that knows every area)
+src/ds/                           design system from Talkia, no domain: imports nothing from the site
+src/shared/                       site chrome (Nav, Footer, layout), paths and links, page meta, defang, query hook
+src/landing/                      the home (one screen) and its data
+src/search/                       /search and /site/<domain>/: pages, components, rules/ (pure + tests), data/sites.json
+src/report/                       /report
+src/i18n/es.ts                    every visible string
+scripts/                          sites:sync (index + home counts from condor-datos), prerender
 ```
 
-Import rules (enforced by lint): `ds/` and `lib/` import nothing from the project; `pages/` never call `api/` directly; a feature never imports another feature's internals.
+Imports ([ADR 0004](docs/adr/0004-what-changes-together-lives-together.md), enforced by oxlint): relative inside an area, `@/…` across; `ds/` imports nothing from the site; `shared/` never imports an area; areas never import each other (what two need moves to `shared/`).
 
 ## UI rules
 
+Read [`DESIGN.md`](DESIGN.md) before creating or restyling a page. In short:
+
 - Audience: non-technical people on low-end phones with prepaid data. Plain neutral Spanish, big touch targets, one main action per screen.
-- Static first: pages that can be generated at build time are. Home < 100 KB transferred; Lighthouse mobile ≥ 95.
-- Business logic lives in `rules/` (pure `.ts` with specs), never inside components.
-- Colors, spacing, type and animations only as `@theme` tokens; never a hex value in a component. Surfaces instead of border + shadow cards. No uppercase table headers. System fonts, no Google Fonts.
-- WCAG 2.1 AA: contrast, visible focus, keyboard and screen-reader friendly.
+- The home is one screen, no scroll: little on screen, all of it moving. Inner pages are calm documents: hairlines, no gray boxes, color only with meaning.
+- Static first: every page is prerendered. Home < 100 KB transferred (gzip); Lighthouse mobile ≥ 95.
+- Business logic lives in `rules/` (pure `.ts` with tests), never inside components.
+- Colors, fonts and animations only as `@theme` tokens; keyframes only inside `@theme`. System fonts, no web fonts.
+- WCAG 2.1 AA: contrast, visible focus, keyboard and screen-reader friendly; `prefers-reduced-motion` stops every loop.
 - No cookies, analytics or third-party scripts (except the privacy-respecting captcha). Strict CSP.
-- Never render a clickable link to a malicious site. Reported URLs are always shown defanged.
+- Never render a clickable link to a malicious site: reported addresses are always defanged (`ds/Defanged`, `shared/defang`).
 - Installers are never hosted here: link to GitHub Releases and show version + SHA-256.
-- Server process name: `condor-web`.
+- Anything reading the URL query uses `shared/useQueryParam` (prerendered pages have no query).
+- Review your own UI: screenshot desktop and a 390 px phone, judge against `DESIGN.md`, fix, repeat.
 
-## Commands (planned)
+## Commands
 
-`pnpm dev` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm test:e2e` · `pnpm build`. Done = `pnpm lint && pnpm typecheck && pnpm test`.
+`pnpm dev` · `pnpm build` (client + SSR + prerender to `dist/`) · `pnpm preview` · `pnpm fmt` / `pnpm fmt:check` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm sites:sync`. Done = `pnpm fmt:check && pnpm lint && pnpm typecheck && pnpm test`. The dev and preview servers are named `condor-web` (`vite.config.ts`).

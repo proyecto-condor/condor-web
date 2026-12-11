@@ -1,7 +1,7 @@
 # `tests`
 
-Las pruebas de reglas viven al lado del código (`*.spec.ts`). Aquí:
+Rule tests live next to the code (`*.test.ts`, run with Vitest). Here:
 
-| Carpeta | Qué va |
-|---|---|
-| [`e2e/`](e2e/) | Flujos en navegador real contra un backend falso: buscar, reportar, apelar, suscribirse, descargar. Incluye revisión de accesibilidad. |
+| Folder         | Contents                                                                                                               |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| [`e2e/`](e2e/) | Real-browser flows against a fake backend: search, report, appeal, subscribe, download. Includes accessibility checks. |

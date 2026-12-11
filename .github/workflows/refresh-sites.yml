@@ -24,38 +24,38 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Descargar threats.json de condor-datos
+      - name: Download threats.json from condor-datos
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api repos/proyecto-condor/condor-datos/contents/exports/threats.json \
             -H "Accept: application/vnd.github.raw" > condor-datos-threats.json
 
-      - name: Regenerar el índice
+      - name: Rebuild the index
         run: CONDOR_THREATS_JSON=condor-datos-threats.json pnpm sites:sync
 
-      - name: Limpiar la descarga temporal
+      - name: Remove the temporary download
         run: rm condor-datos-threats.json
 
-      - name: Abrir PR si cambió
+      - name: Open a PR if it changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- app/features/search/data/sites.json; then
-            echo "Sin cambios en el índice."
+          if git diff --quiet -- src/search/data/sites.json src/shared/data/site-stats.json; then
+            echo "Index unchanged."
             exit 0
           fi
           branch="chore/refresh-sites"
           git config user.name "condor-bot"
           git config user.email "noreply@proyecto-condor.org"
           git checkout -b "$branch"
-          git add app/features/search/data/sites.json
+          git add src/search/data/sites.json src/shared/data/site-stats.json
           git commit -m "chore: refresh site index from condor-datos"
           git push --force -u origin "$branch"
           if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" != "0" ]; then
-            echo "El PR abierto ya quedó actualizado."
+            echo "The open PR was updated."
             exit 0
           fi
           gh pr create --base main --head "$branch" \
             --title "chore: refresh site index from condor-datos" \
-            --body "Regenera el índice estático de fichas a partir de condor-datos/exports/threats.json."
+            --body "Rebuilds the static site index and the home counts from condor-datos/exports/threats.json."

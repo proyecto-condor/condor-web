@@ -1,8 +1,8 @@
 # `content`
 
-Textos largos en Markdown, editables sin tocar código:
+Long-form text in Markdown, editable without touching code:
 
-| Carpeta | Qué va |
-|---|---|
-| [`aprende/`](aprende/) | Guías cortas: cómo reconocer un SMS falso, un link de pago falso, una app falsa. Con capturas de ejemplos reales (datos tapados). |
-| [`legal/`](legal/) | Privacidad y términos, en lenguaje simple. |
+| Folder             | Contents                                                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| [`learn/`](learn/) | Short guides: how to spot a fake SMS, a fake payment link, a fake app. With screenshots of real examples (data masked). |
+| [`legal/`](legal/) | Privacy policy and terms, in plain language.                                                                            |

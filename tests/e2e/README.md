@@ -1,3 +1,3 @@
 # `tests/e2e`
 
-Un archivo por flujo. Nunca llaman al backend real. Cada prueba de una página revisa accesibilidad (axe) y que no haya textos sin traducir.
+One file per flow. They never call the real backend. Each page test checks accessibility (axe) and that no visible text is missing from `src/i18n/es.ts`.

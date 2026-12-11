@@ -1,42 +1,43 @@
-# Arquitectura de `condor-web`
+# `condor-web` architecture
 
-La cara pública de Cóndor: donde la gente descarga la protección, consulta si un sitio es fraude, lo reporta, y donde las empresas se suscriben a las alertas de su marca. Nuxt (Vue + TypeScript), organizado por funcionalidad ([ADR 0001](adr/0001-nuxt-por-funcionalidad.md)).
+Cóndor's public face: where people get the protection, check whether a site is fraud and report it, and where companies will subscribe to alerts for their brand. Vite + React + TypeScript, prerendered to static HTML ([ADR 0001](adr/0001-react-vite-prerendered.md)).
 
-## Vista general
+## Overview
 
 ```mermaid
 flowchart LR
-    V[Visitante] --> WEB[condor-web]
-    WEB -->|descargas| REL[GitHub Releases<br/>condor-apps · condor-desktop]
-    WEB -->|buscar · ficha| BE[condor-backend<br/>threats]
-    WEB -->|reportar| ING[condor-backend<br/>ingestion]
-    WEB -->|apelar| AP[condor-backend<br/>threats/appeals]
-    WEB -->|empresas| SU[condor-backend<br/>subscriptions]
-    WEB -->|datos abiertos| DATOS[condor-datos]
+    V[Visitor] --> WEB[condor-web]
+    WEB -->|downloads| REL[GitHub Releases<br/>condor-apps · condor-desktop]
+    WEB -->|search · site page| IDX[static index<br/>from condor-datos]
+    WEB -.->|report · appeal · companies<br/>planned| BE[condor-backend]
+    WEB -->|open data| DATA[condor-datos]
 ```
 
-## Estructura
+## Routes
 
-```
-app/pages/        one page per route, no business logic
-app/features/     downloads, search, report, appeal, subscriptions, open-data
-                  └─ components/, services/, rules/ (pure .ts + .spec.ts)
-app/ds/           design system, no business logic
-app/api/          typed client for condor-backend
-app/lib/          pure utilities
-app/i18n/         texts (es is the source)
-content/          long texts in Markdown (guides, legal)
-public/           static assets (no installers)
-tests/e2e/        browser flows against a fake backend
-infra/            deployment
-```
+| Route             | Page                                                   | Area               |
+| ----------------- | ------------------------------------------------------ | ------------------ |
+| `/`               | Home: one screen, no scroll                            | `landing/`         |
+| `/search?q=`      | Check a link or pasted SMS (WS-1…WS-3)                 | `search/`          |
+| `/site/<domain>/` | One page per reported site, indexable (WS-4)           | `search/`          |
+| `/report?link=`   | Report a site (for now, to the open data's issue form) | `report/`          |
+| `/404`            | Not found                                              | `src/NotFound.tsx` |
 
-## Decisiones clave
+## Build
 
-- **Rápido en un celular de gama baja con datos prepago.** Inicio, guías y fichas de sitios se generan estáticas; JavaScript mínimo ([ADR 0002](adr/0002-estatico-primero.md)).
-- **Los instaladores se sirven desde GitHub Releases**, con versión y SHA-256 visibles ([ADR 0003](adr/0003-instaladores-desde-github-releases.md)).
-- **Sin cookies de rastreo ni analítica de terceros.** Si hace falta medir, se cuentan visitas en el servidor, sin identificar a nadie.
-- **Las fichas de sitios son indexables** (`/sitio/[dominio]`): quien busque en Google "¿es seguro pagos-emcali.st?" debe encontrar a Cóndor. Se generan en el build desde un snapshot versionado de `condor-datos` (`app/features/search/data/sites.json`); el workflow `refresh-sites` lo regenera cada día.
-- **Nunca un enlace clicable a un sitio malicioso.** Toda URL reportada se muestra desactivada (`hxxps://…[.]st`), vía `DefangedUrl`; el único enlace externo de una ficha es a la fuente pública.
+1. `vite build`: the client bundle (`src/main.tsx`), and the search index as its own chunk.
+2. `vite build --ssr src/entry-server.tsx`: `pages()` lists every route (one per reported site), `render()` renders one.
+3. `scripts/prerender.ts`: writes `dist/<route>/index.html` with the head (title, description, Open Graph, JSON-LD) and, for a site page, its record in `<script id="page-data">`. The client hydrates the same markup with the same data.
 
-Las reglas para escribir código están en [`CLAUDE.md`](../CLAUDE.md).
+## Structure
+
+See [`CLAUDE.md`](../CLAUDE.md) › Structure, and each folder's `README.md`. Layer rules are enforced by oxlint ([ADR 0004](adr/0004-what-changes-together-lives-together.md)).
+
+## Key decisions
+
+- **Fast on a low-end phone with prepaid data.** Everything prerendered; the index (~25 KB gzip) loads only on the first search ([ADR 0002](adr/0002-static-first.md)).
+- **Installers come from GitHub Releases**, with version and SHA-256 shown ([ADR 0003](adr/0003-installers-from-github-releases.md)).
+- **No tracking cookies or third-party analytics.**
+- **Site pages are indexable**: whoever searches "¿es seguro pagos-emcali.st?" should find Cóndor. They come from a versioned snapshot of `condor-datos` (`src/search/data/sites.json`, plus the home's counts in `src/shared/data/site-stats.json`); the `refresh-sites` workflow regenerates both daily.
+- **Never a clickable link to a malicious site.** Every reported address is shown defanged; a site page's only external links are its public `https` sources.
+- **Talkia's design language** ([ADR 0006](adr/0006-design-language.md), [`DESIGN.md`](../DESIGN.md)).

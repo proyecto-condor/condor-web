@@ -1,9 +1,11 @@
-# Documentación de `condor-web`
+# `condor-web` documentation
 
-| Documento | Para qué |
-|---|---|
-| [`architecture.md`](architecture.md) | Cómo está organizado el sitio y por qué. Empieza aquí. |
-| [`specs/`](specs/) | Qué construimos: la especificación del primer alcance. |
-| [`adr/`](adr/) | Decisiones de arquitectura. |
+| Document                             | What for                                           |
+| ------------------------------------ | -------------------------------------------------- |
+| [`architecture.md`](architecture.md) | How the site is organized and why. Start here.     |
+| [`../DESIGN.md`](../DESIGN.md)       | How it looks and feels. Read before any UI change. |
+| [`features.md`](features.md)         | Every planned feature: purpose, rules, data.       |
+| [`specs/`](specs/)                   | What we build: the first-scope spec.               |
+| [`adr/`](adr/)                       | Architecture decisions.                            |
 
-Regla: un cambio que modifica un concepto actualiza su documento **en el mismo PR**.
+Rule: a change to a concept updates its document **in the same PR**.

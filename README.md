@@ -1,182 +1,192 @@
 <p align="center">
-  <img src=".github/assets/logo.svg" width="132" alt="Logo de Proyecto Cóndor">
+  <img src=".github/assets/logo.svg" width="132" alt="Proyecto Cóndor logo">
 </p>
 
 <h1 align="center">Proyecto Cóndor</h1>
 
 <p align="center">
-  <b>Un mundo sin fraude.</b><br>
-  Protección invisible y gratuita contra el phishing y el malware,<br>
-  para quienes nadie más protege.
+  <b>A world without fraud.</b><br>
+  Invisible, free protection against phishing and malware,<br>
+  for the people nobody else protects.
 </p>
 
 <p align="center">
-  <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-E4484A?style=flat-square">
-  <img alt="Estado: en diseño" src="https://img.shields.io/badge/estado-en%20dise%C3%B1o-2B2B2E?style=flat-square">
-  <img alt="Colombia y Ecuador" src="https://img.shields.io/badge/inicio-Colombia%20%C2%B7%20Ecuador-F59792?style=flat-square">
-  <img alt="Hecho en Rust" src="https://img.shields.io/badge/hecho%20en-Rust-18181A?style=flat-square&logo=rust">
-  <img alt="PRs bienvenidos" src="https://img.shields.io/badge/PRs-bienvenidos-2EA043?style=flat-square">
+  <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-E4484A?style=flat-square">
+  <img alt="Status: in design" src="https://img.shields.io/badge/status-in%20design-2B2B2E?style=flat-square">
+  <img alt="Colombia and Ecuador" src="https://img.shields.io/badge/starting%20in-Colombia%20%C2%B7%20Ecuador-F59792?style=flat-square">
+  <img alt="Built with Rust" src="https://img.shields.io/badge/built%20with-Rust-18181A?style=flat-square&logo=rust">
+  <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-2EA043?style=flat-square">
 </p>
 
 <p align="center">
-  <a href="#por-que">Por qué</a> ·
-  <a href="#como-funciona">Cómo funciona</a> ·
-  <a href="#ecosistema">Ecosistema</a> ·
-  <a href="#hoja-de-ruta">Hoja de ruta</a> ·
-  <a href="#sumate">Súmate</a>
+  <a href="#why">Why</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#ecosystem">Ecosystem</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="#join-in">Join in</a>
 </p>
 
 ---
 
 > [!NOTE]
-> **Estamos en la etapa de diseño.** Todavía no hay código: estamos escribiendo la especificación y organizando el trabajo. Es el mejor momento para llegar.
+> **We are in the design stage.** The overall project has little code yet: we are writing the specification and organizing the work. It is the best time to join.
 
-## 🌐 Este repositorio: `condor-web`
+## 🌐 This repository: `condor-web`
 
-El sitio de Cóndor: donde la gente se protege, consulta y reporta.
+The Cóndor website: where people protect themselves, check links and report fraud.
 
-| | |
-|---|---|
-| **Descargar** | El instalador correcto para tu teléfono o computador, con versión y hash verificable. |
-| **Buscar** | Pega un enlace o el texto de un SMS y sabe al instante si es un fraude reportado, de qué marca y desde cuándo. |
-| **Reportar** | Un formulario de 30 segundos, sin cuenta ni datos personales. |
-| **Apelar** | Si tu sitio legítimo quedó bloqueado, pide la revisión. |
-| **Empresas** | Recibe gratis las alertas de fraudes que suplantan tu marca. |
-| **Aprende** | Guías cortas para reconocer un fraude antes de caer. |
+|               |                                                                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Download**  | The right installer for your phone or computer, with a version and a verifiable hash.                                         |
+| **Search**    | Paste a link or the text of an SMS and instantly learn whether it is a reported scam, which brand it imitates and since when. |
+| **Report**    | A 30-second form, no account and no personal data.                                                                            |
+| **Appeal**    | If your legitimate site was blocked, ask for a review.                                                                        |
+| **Companies** | Get free alerts about scams that impersonate your brand.                                                                      |
+| **Learn**     | Short guides to spot a scam before falling for it.                                                                            |
 
-📚 **Documentación:** [arquitectura](docs/architecture.md) · [spec del primer alcance](docs/specs/) · [decisiones (ADR)](docs/adr/) · [reglas de código](CLAUDE.md)
+**Stack:** Vite + React 19 + TypeScript + Tailwind v4, prerendered to static HTML. Lint with oxlint, format with oxfmt, tests with Vitest, packages with pnpm. All user-facing text is Spanish (`src/i18n/es.ts`); code and docs are in English.
 
-<a id="por-que"></a>
+```sh
+pnpm install
+pnpm dev          # dev server
+pnpm build        # client + SSR build + prerender to dist/
+```
 
-## 🦅 Por qué existe
+Done = `pnpm fmt:check && pnpm lint && pnpm typecheck && pnpm test`.
 
-Atacar nunca había sido tan barato.
+📚 **Documentation:** [architecture](docs/architecture.md) · [design rules](DESIGN.md) · [first-scope spec](docs/specs/) · [planned features](docs/features.md) · [decisions (ADR)](docs/adr/) · [code rules](CLAUDE.md)
 
-Hoy, una herramienta de código abierto con un modelo de lenguaje recibe una URL y encuentra sola cómo vulnerarla. Clonar la página de un banco toma minutos. Registrar un dominio falso del acueducto, de la empresa de energía o de una billetera digital cuesta menos que un almuerzo, y ese mismo día ya está llegando por WhatsApp.
+<a id="why"></a>
 
-Antes, el tiempo, el esfuerzo y el dinero que exigía un ataque no compensaban. **Con la IA, la cuenta siempre le da al delincuente.**
+## 🦅 Why it exists
 
-Las empresas tienen equipos de seguridad, firewalls y pólizas. Tu mamá no. Tu abuelo, el tendero de la esquina y el joven que compra su primer celular tampoco. Ellos son el blanco más fácil, y son a quienes queremos proteger.
+Attacking has never been cheaper.
 
-**Proyecto Cóndor es eso: un grupo de personas que quiere reducir el fraude.**
+Today, an open-source tool paired with a language model takes a URL and works out on its own how to break it. Cloning a bank's website takes minutes. Registering a fake domain for the water utility, the power company or a digital wallet costs less than lunch, and the same day it is already arriving over WhatsApp.
+
+It used to be that the time, effort and money an attack required were not worth it. **With AI, the math always favors the criminal.**
+
+Companies have security teams, firewalls and insurance. Your mom doesn't. Neither do your grandfather, the corner shopkeeper or the teenager buying a first phone. They are the easiest targets, and they are the people we want to protect.
+
+**Proyecto Cóndor is that: a group of people who want to reduce fraud.**
 
 <p align="center">
-  <i>El cóndor andino es el ave nacional de Colombia y Ecuador.<br>Vuela alto, ve lejos y cuida su territorio.</i>
+  <i>The Andean condor is the national bird of Colombia and Ecuador.<br>It flies high, sees far and looks after its territory.</i>
 </p>
 
-<a id="como-funciona"></a>
+<a id="how-it-works"></a>
 
-## ✨ Cómo funciona
+## ✨ How it works
 
-Cóndor actúa en dos frentes al mismo tiempo.
+Cóndor acts on two fronts at once.
 
 ```mermaid
 flowchart LR
-    A["🌐 Dominios nuevos<br/>y reportes"] --> B["📥 Ingesta"]
-    B --> C["🧠 Analizador IA"]
-    C --> D[("🗂️ Base abierta<br/>de amenazas")]
-    D --> E["📱💻 Apps Cóndor<br/>Android · iOS · PC"]
-    D --> F["📣 Denuncias automáticas<br/>marcas · Cloudflare · Google · Fiscalía"]
-    E -. "dominio bloqueado<br/>(anónimo)" .-> B
+    A["🌐 New domains<br/>and reports"] --> B["📥 Ingestion"]
+    B --> C["🧠 AI analyzer"]
+    C --> D[("🗂️ Open threat<br/>database")]
+    D --> E["📱💻 Cóndor apps<br/>Android · iOS · PC"]
+    D --> F["📣 Automatic reports<br/>brands · Cloudflare · Google · prosecutors"]
+    E -. "blocked domain<br/>(anonymous)" .-> B
 ```
 
-| 🛡️ **Escudo directo** | 📣 **Efecto indirecto** |
-|---|---|
-| Una app gratuita para Android, iOS y computador que corre en segundo plano. | Cada amenaza detectada se denuncia sola. |
-| Bloquea páginas de phishing antes de que carguen. | Se avisa a la marca suplantada. |
-| Bloquea descargas de virus, troyanos e instaladores falsos. | Se reporta a proveedores como Cloudflare y Google para que la bloqueen a nivel de DNS y navegador. |
-| No pide nada. No muestra nada. Solo funciona. | Se envía una denuncia formal a la Fiscalía. |
+| 🛡️ **Direct shield**                                                   | 📣 **Indirect effect**                                                                           |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| A free app for Android, iOS and computers that runs in the background. | Every detected threat is reported automatically.                                                 |
+| Blocks phishing pages before they load.                                | The impersonated brand is notified.                                                              |
+| Blocks downloads of viruses, trojans and fake installers.              | Providers such as Cloudflare and Google are told, so they block it at the DNS and browser level. |
+| Asks for nothing. Shows nothing. It just works.                        | A formal complaint is sent to the prosecutor's office.                                           |
 
-**No necesitamos millones de usuarios.** Con que unos pocos tengan Cóndor instalado, cada sitio que les bloqueamos se denuncia y termina cayendo para todos, tengan o no la app.
+**We don't need millions of users.** If only a few people have Cóndor installed, every site we block for them gets reported and ends up going down for everyone, with or without the app.
 
-## 💎 Principios
+## 💎 Principles
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <h3>👻 Invisible</h3>
-      Se instala y se olvida. Sin botones, sin paneles, sin alertas que asusten. La mejor protección es la que no tienes que entender.
+      Install it and forget it. No buttons, no dashboards, no scary alerts. The best protection is the one you don't have to understand.
     </td>
     <td width="50%" valign="top">
-      <h3>🎁 Gratis, para siempre</h3>
-      Sin suscripciones, sin versión "premium", sin anuncios. Nadie gana dinero con esto.
+      <h3>🎁 Free, forever</h3>
+      No subscriptions, no "premium" tier, no ads. Nobody makes money from this.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <h3>🔒 Tu navegación es tuya</h3>
-      La verificación ocurre en tu dispositivo. Tu historial nunca sale de él; solo se reporta, de forma anónima, el dominio malicioso que se bloqueó.
+      <h3>🔒 Your browsing is yours</h3>
+      Checks happen on your device. Your history never leaves it; the only thing reported, anonymously, is the malicious domain that was blocked.
     </td>
     <td valign="top">
-      <h3>📖 Datos abiertos</h3>
-      Cada dominio bloqueado tiene fuente y evidencia públicas. Cualquier proveedor de internet, banco o empresa puede usar la base para proteger a los suyos.
+      <h3>📖 Open data</h3>
+      Every blocked domain has public sources and evidence. Any internet provider, bank or company can use the database to protect their own people.
     </td>
   </tr>
   <tr>
     <td valign="top">
-      <h3>🪶 Liviano</h3>
-      Hecho en Rust para cuidar la batería, la memoria y los datos. Pensado para el celular de gama baja, no para el último modelo.
+      <h3>🪶 Lightweight</h3>
+      Built in Rust to spare battery, memory and data. Designed for the low-end phone, not the latest model.
     </td>
     <td valign="top">
-      <h3>🎯 Enfocado</h3>
-      Phishing y malware. Nada más. Hacer una cosa y hacerla muy bien.
+      <h3>🎯 Focused</h3>
+      Phishing and malware. Nothing else. Do one thing and do it very well.
     </td>
   </tr>
 </table>
 
-## 🎯 Alcance
+## 🎯 Scope
 
-| ✅ Sí hacemos | ❌ No hacemos (por ahora) |
-|---|---|
-| Bloquear sitios de phishing | Verificar noticias o combatir desinformación |
-| Bloquear URLs que descargan virus, troyanos o APKs falsas | Ser un antivirus completo |
-| Denunciar automáticamente cada amenaza | Control parental o bloqueo de anuncios |
-| Publicar la base de amenazas, abierta y con evidencia | Vender datos, suscripciones o publicidad |
-| Empezar por 🇨🇴 Colombia y 🇪🇨 Ecuador | Pedirle al usuario que haga algo |
+| ✅ What we do                                          | ❌ What we don't do (for now)           |
+| ------------------------------------------------------ | --------------------------------------- |
+| Block phishing sites                                   | Fact-check news or fight disinformation |
+| Block URLs that download viruses, trojans or fake APKs | Be a full antivirus                     |
+| Automatically report every threat                      | Parental control or ad blocking         |
+| Publish the threat database, open and with evidence    | Sell data, subscriptions or advertising |
+| Start in 🇨🇴 Colombia and 🇪🇨 Ecuador                    | Ask the user to do anything             |
 
-<a id="ecosistema"></a>
+<a id="ecosystem"></a>
 
-## 🧩 El ecosistema
+## 🧩 The ecosystem
 
-| Repositorio | Qué contiene | |
-|---|---|---|
-| [`condor-apps`](https://github.com/proyecto-condor/condor-apps) | Apps móviles para Android e iOS |  |
-| [`condor-desktop`](https://github.com/proyecto-condor/condor-desktop) | App de escritorio para Windows, macOS y Linux |  |
-| [`condor-web`](https://github.com/proyecto-condor/condor-web) | Sitio web: descargas, buscador de sitios fraudulentos, reportes y empresas | 📍 **estás aquí** |
-| [`condor-backend`](https://github.com/proyecto-condor/condor-backend) | Ingesta, analizador IA, API y sistema de denuncias |  |
-| [`condor-datos`](https://github.com/proyecto-condor/condor-datos) | La base abierta de amenazas: cada sitio con empresa, fecha y fuente |  |
+| Repository                                                            | What it contains                                                       |                     |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------- |
+| [`condor-apps`](https://github.com/proyecto-condor/condor-apps)       | Mobile apps for Android and iOS                                        |                     |
+| [`condor-desktop`](https://github.com/proyecto-condor/condor-desktop) | Desktop app for Windows, macOS and Linux                               |                     |
+| [`condor-web`](https://github.com/proyecto-condor/condor-web)         | Website: downloads, fraudulent-site search, reports and companies      | 📍 **you are here** |
+| [`condor-backend`](https://github.com/proyecto-condor/condor-backend) | Ingestion, AI analyzer, API and reporting system                       |                     |
+| [`condor-datos`](https://github.com/proyecto-condor/condor-datos)     | The open threat database: every site with its company, date and source |                     |
 
-<a id="hoja-de-ruta"></a>
+<a id="roadmap"></a>
 
-## 🗺️ Hoja de ruta
+## 🗺️ Roadmap
 
-- [ ] **Etapa 0 · Cimientos.** Especificación técnica, organización en GitHub, repositorios, reglas e issues asignados.
-- [ ] **Etapa 1 · Ingesta.** Detectar dominios recién registrados que suplantan marcas y guardarlos en un repositorio central.
-- [ ] **Etapa 2 · Analizador IA.** Visitar cada sitio sospechoso y decidir, con evidencia, si es fraude o malware.
-- [ ] **Etapa 3 · Escudo.** Apps para Android, iOS y computador que bloquean en segundo plano, y un sitio para descargarlas y consultar enlaces.
-- [ ] **Etapa 4 · Denuncias.** Reportes automáticos a marcas, proveedores y autoridades, y una suscripción pública para que cualquier empresa reciba las alertas de su marca.
-- [ ] **Etapa 5 · Aliados.** Empresas, proveedores de internet y entidades que integran la base abierta.
+- [ ] **Stage 0 · Foundations.** Technical specification, GitHub organization, repositories, rules and assigned issues.
+- [ ] **Stage 1 · Ingestion.** Detect newly registered domains that impersonate brands and store them in a central repository.
+- [ ] **Stage 2 · AI analyzer.** Visit each suspicious site and decide, with evidence, whether it is fraud or malware.
+- [ ] **Stage 3 · Shield.** Android, iOS and desktop apps that block in the background, plus a site to download them and check links.
+- [ ] **Stage 4 · Reports.** Automatic reports to brands, providers and authorities, and a public subscription so any company can receive alerts about its brand.
+- [ ] **Stage 5 · Partners.** Companies, internet providers and agencies that integrate the open database.
 
-<a id="sumate"></a>
+<a id="join-in"></a>
 
-## 🙌 Súmate
+## 🙌 Join in
 
-- **🧑‍💻 Programa.** Toma un issue con la etiqueta `bienvenida` y lee las [reglas del proyecto](CONTRIBUTING.md).
-- **🔎 Reporta un sitio falso.** Abre un issue en [`condor-datos`](https://github.com/proyecto-condor/condor-datos/issues/new/choose) con la URL desactivada: `hxxps://sitio-falso[.]com`.
-- **🏢 ¿Tu empresa es suplantada?** Pronto podrás suscribirte para recibir las alertas de tu marca. Mientras tanto, abre un issue y te contactamos.
-- **📢 Difunde.** Cuéntale a alguien. La próxima víctima puede ser de tu familia.
+- **🧑‍💻 Code.** Pick an issue labeled `bienvenida` (good first issue) and read the [project rules](CONTRIBUTING.md).
+- **🔎 Report a fake site.** Open an issue in [`condor-datos`](https://github.com/proyecto-condor/condor-datos/issues/new/choose) with the URL defanged: `hxxps://sitio-falso[.]com`.
+- **🏢 Is your company being impersonated?** Soon you will be able to subscribe to alerts for your brand. Until then, open an issue and we will contact you.
+- **📢 Spread the word.** Tell someone. The next victim could be in your family.
 
-## 🔐 Seguridad
+## 🔐 Security
 
-¿Encontraste una vulnerabilidad? No abras un issue público: sigue nuestra [política de seguridad](SECURITY.md).
+Found a vulnerability? Don't open a public issue: follow our [security policy](SECURITY.md).
 
-## 📄 Licencia
+## 📄 License
 
-[MIT](LICENSE). Úsalo, mejóralo y compártelo.
+[MIT](LICENSE). Use it, improve it and share it.
 
 ---
 
 <p align="center">
   <img src=".github/assets/logo.svg" width="36" alt=""><br>
-  <sub>Hecho en los Andes por personas que creen en <b>un mundo sin fraude</b>.</sub>
+  <sub>Made in the Andes by people who believe in <b>a world without fraud</b>.</sub>
 </p>

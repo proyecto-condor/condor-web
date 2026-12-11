@@ -1,5 +1,5 @@
 # Specs
 
-| Spec | Estado |
-|---|---|
-| [0001 · Primer alcance](0001-web-primer-alcance.md) | Borrador |
+| Spec                                          | Status |
+| --------------------------------------------- | ------ |
+| [0001 · First scope](0001-web-first-scope.md) | Draft  |

@@ -1,3 +1,3 @@
 # `infra`
 
-Despliegue del sitio: generación estática donde se pueda (inicio, guías, fichas de sitios) y servidor solo para lo que lo necesite. Proceso del servidor: `condor-web`. Sin credenciales aquí.
+Site deployment: static prerendering wherever possible (home, guides, site pages) and a server only for what needs one. Server process name: `condor-web`. No credentials here.

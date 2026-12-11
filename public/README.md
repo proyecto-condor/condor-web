@@ -1,3 +1,3 @@
 # `public`
 
-Archivos estáticos: logo, favicon, imágenes para compartir en redes (Open Graph). Los instaladores **no** viven aquí: se sirven desde GitHub Releases.
+Static files: logo, favicon, social share images (Open Graph). Installers do **not** live here: they are served from GitHub Releases.

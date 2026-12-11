@@ -1,3 +1,3 @@
 # `content/legal`
 
-Política de privacidad (qué sale del teléfono: solo `{ hash, hour }`) y términos. Lenguaje simple primero; detalle después.
+Privacy policy (what leaves the phone: only `{ hash, hour }`) and terms. Plain language first; detail after.

@@ -1,0 +1,247 @@
+@import 'tailwindcss' source('.');
+
+@theme {
+  /* SF Pro on Apple devices, the platform's own font elsewhere: no web font to download */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto,
+    'Helvetica Neue', ui-sans-serif, sans-serif;
+  /* The home's headline: the platform's book serif (New York on Apple devices) */
+  --font-display:
+    ui-serif, 'New York', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Ink and grays (DESIGN.md › Color) */
+  --color-ink: #1d1d1f;
+  --color-ink-soft: #424245;
+  --color-secondary: #6e6e73;
+  --color-tertiary: #86868b;
+  --color-muted: #aeaeb2;
+  --color-faint: #c7c7cc;
+  --color-control: #f0f0f2;
+  --color-control-hover: #e6e6ea;
+  --color-key: #f5f5f7;
+  --color-night: #404040;
+  --color-night-text: #b0b0b5;
+  --color-night-dim: #8e8e93;
+
+  /* The one interaction accent */
+  --color-accent: #0071e3;
+
+  /* Colors with meaning: the only ones allowed besides gray */
+  --color-danger: #ff3b30;
+  --color-danger-ink: #d70015;
+  --color-warning: #ff9f0a;
+  --color-safe: #34c759;
+  --color-safe-ink: #248a3d;
+
+  /* The brand: the logo's red, only in the logo */
+  --color-brand: #c21f26;
+
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-rise: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* the home's headline: a tile pops into the word; a red ✕ stamps the fraud one */
+  --animate-tile-in: tile-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-stamp: stamp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s both;
+  /* the home's phones on the sides: a slow float, out of phase */
+  --animate-drift: drift 7s ease-in-out infinite;
+  /* a figure counting up to its value (`.count-up`, the value in `--num`) */
+  --animate-count-up: count-up 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s both;
+
+  @keyframes count-up {
+    from {
+      --num: 0;
+    }
+  }
+
+  @keyframes tile-in {
+    from {
+      opacity: 0;
+      scale: 0.4;
+      rotate: -25deg;
+    }
+  }
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      scale: 2.2;
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -12px;
+    }
+  }
+
+  --animate-text-in: text-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-logo-in: logo-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-pulse-dot: pulse-dot 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+
+  /* The hero's scene (`landing/BlockScene`): one 10s loop. The SMS arrives, its link is tapped, Cóndor's block sheet
+     slides up over the phone, stays, and slides away before the next round */
+  --animate-scene-bubble: scene-bubble 10s var(--ease-rise) infinite;
+  --animate-scene-tap: scene-tap 10s ease-out infinite;
+  --animate-scene-link: scene-link 10s ease-out infinite;
+  --animate-scene-sheet: scene-sheet 10s var(--ease-spring) infinite;
+  --animate-scene-shield: scene-shield 10s var(--ease-spring) infinite;
+  --animate-scene-veil: scene-veil 10s ease-out infinite;
+
+  @keyframes scene-bubble {
+    0% {
+      opacity: 0;
+      translate: 0 14px;
+      scale: 0.96;
+    }
+    6%,
+    96% {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes scene-tap {
+    0%,
+    24% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    27% {
+      opacity: 0.55;
+      scale: 1;
+    }
+    32%,
+    100% {
+      opacity: 0;
+      scale: 1.6;
+    }
+  }
+  @keyframes scene-link {
+    0%,
+    25%,
+    40%,
+    100% {
+      background-color: transparent;
+    }
+    27%,
+    34% {
+      background-color: rgb(0 113 227 / 0.16);
+    }
+  }
+  @keyframes scene-sheet {
+    0%,
+    31% {
+      opacity: 0;
+      scale: 0.86;
+      translate: 0 24px;
+    }
+    37%,
+    86% {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+    92%,
+    100% {
+      opacity: 0;
+      scale: 0.94;
+      translate: 0 0;
+    }
+  }
+  @keyframes scene-shield {
+    0%,
+    35% {
+      scale: 0.3;
+      opacity: 0;
+    }
+    41%,
+    100% {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+  @keyframes scene-veil {
+    0%,
+    31%,
+    92%,
+    100% {
+      opacity: 0;
+    }
+    37%,
+    86% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes text-in {
+    from {
+      opacity: 0;
+      translate: 0 0.4em;
+      filter: blur(6px);
+    }
+  }
+  @keyframes logo-in {
+    from {
+      opacity: 0;
+      scale: 0.6;
+      rotate: -12deg;
+    }
+  }
+  @keyframes pulse-dot {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 10px transparent;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* The value is drawn by CSS so it can count up without script; the element also carries it as text for readers */
+@property --num {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+@layer utilities {
+  .count-up {
+    counter-reset: num var(--num);
+  }
+  .count-up::after {
+    content: counter(num);
+  }
+}
