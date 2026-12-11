@@ -16,4 +16,4 @@ The home is the exception with its own voice: one screen, no scroll, a serif hea
 ## Consequences
 
 - New pages copy an existing one before inventing a pattern.
-- Real marks of impersonated brands appear only on the home, to name them (`public/brands/`, sources in its README).
+- Real marks of impersonated brands appear only on the home, to name them (`public/impersonated/`, sources in its README).

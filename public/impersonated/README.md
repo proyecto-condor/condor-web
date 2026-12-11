@@ -1,4 +1,4 @@
-# Impersonated brands
+# Impersonated brands (`public/impersonated/`)
 
 Marks of the brands fraud impersonates most, shown on the home to name them (Cóndor is not affiliated with them). Trademarks of their owners. 128 px squares, cropped to the symbol.
 

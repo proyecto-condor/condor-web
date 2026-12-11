@@ -66,13 +66,13 @@ Tokens in `@theme` (`src/index.css`); never a hex value in a component except th
 
 **Colors with meaning** (the only ones besides gray):
 
-| Meaning                               | Tokens                                                                           |
-| ------------------------------------- | -------------------------------------------------------------------------------- |
-| Fraud (reported, confirmed)           | `danger` `#ff3b30` dot · `danger-ink` text                                       |
-| Legitimate (corrected false positive) | `safe` dot · `safe-ink` text                                                     |
-| Down / no reports                     | gray dot · `secondary` text                                                      |
-| Brand                                 | `brand` — only the condor of the logo                                            |
-| Impersonated brands                   | their real marks (`public/brands/`), only on the home (`landing/data/brands.ts`) |
+| Meaning                               | Tokens                                                                                 |
+| ------------------------------------- | -------------------------------------------------------------------------------------- |
+| Fraud (reported, confirmed)           | `danger` `#ff3b30` dot · `danger-ink` text                                             |
+| Legitimate (corrected false positive) | `safe` dot · `safe-ink` text                                                           |
+| Down / no reports                     | gray dot · `secondary` text                                                            |
+| Brand                                 | `brand` — only the condor of the logo                                                  |
+| Impersonated brands                   | their real marks (`public/impersonated/`), only on the home (`landing/data/brands.ts`) |
 
 ## Type
 
