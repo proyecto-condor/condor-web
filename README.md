@@ -1,8 +1,9 @@
 <p align="center">
-  <img src=".github/assets/logo.svg" width="132" alt="Proyecto Cóndor logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+    <img src=".github/assets/banner.png" width="830" alt="Proyecto Cóndor · condor-web: Revisa enlaces y reporta fraudes">
+  </picture>
 </p>
-
-<h1 align="center">Proyecto Cóndor</h1>
 
 <p align="center">
   <b>A world without fraud.</b><br>
@@ -30,6 +31,23 @@
 
 > [!NOTE]
 > **We are in the design stage.** The overall project has little code yet: we are writing the specification and organizing the work. It is the best time to join.
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src=".github/assets/screenshots/home-desktop.png" width="600" alt="Home on a computer: the headline Un mundo sin fraude and a phone where Cóndor blocks a fake SMS"></td>
+    <td align="center"><img src=".github/assets/screenshots/home-mobile.png" width="190" alt="Home on a phone"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src=".github/assets/screenshots/search-desktop.png" width="600" alt="Search: a pasted link reported as fraud"></td>
+    <td align="center"><img src=".github/assets/screenshots/search-mobile.png" width="190" alt="Search on a phone"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src=".github/assets/screenshots/site-desktop.png" width="600" alt="A fraudulent site's page: what it impersonates, when it was seen and its public source"></td>
+    <td align="center"><img src=".github/assets/screenshots/site-mobile.png" width="190" alt="A site's page on a phone"></td>
+  </tr>
+</table>
 
 ## 🌐 This repository: `condor-web`
 
@@ -187,6 +205,6 @@ Found a vulnerability? Don't open a public issue: follow our [security policy](S
 ---
 
 <p align="center">
-  <img src=".github/assets/logo.svg" width="36" alt=""><br>
+  <img src=".github/assets/logo.svg" width="96" alt="Cóndor"><br>
   <sub>Made in the Andes by people who believe in <b>a world without fraud</b>.</sub>
 </p>
