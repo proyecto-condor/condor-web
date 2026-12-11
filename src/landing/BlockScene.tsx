@@ -17,7 +17,7 @@ export default function BlockScene({ sms, live = false }: { sms: Sms; live?: boo
   return (
     <div className="relative aspect-[9/19] w-full rounded-[46px] bg-gradient-to-b from-white to-[#ececf0] p-[6px] shadow-[0_0_0_1px_rgba(0,0,0,.07),inset_0_0_0_1px_rgba(255,255,255,.9),0_30px_60px_-28px_rgba(0,0,0,.35)]">
       <div className="relative flex h-full flex-col overflow-hidden rounded-[40px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,.06)]">
-        <div className="absolute top-2.5 left-1/2 z-20 h-[24px] w-[84px] -translate-x-1/2 rounded-full bg-ink" />
+        <div className="absolute top-[1.6%] left-1/2 z-20 aspect-[7/2] w-[30%] -translate-x-1/2 rounded-full bg-ink" />
 
         <header className="flex flex-col items-center border-b border-black/[.06] bg-key pt-11 pb-3">
           <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-white shadow-[0_0_0_1px_rgba(0,0,0,.06)]">
@@ -76,8 +76,7 @@ export default function BlockScene({ sms, live = false }: { sms: Sms; live?: boo
           </p>
           <p className="mt-2 text-[13px] leading-snug text-secondary">{t.why}</p>
           <span className="mt-4 flex items-center gap-1.5 text-[11px] font-medium text-tertiary">
-            <Logo className="h-4 w-4" />
-            {es.brand}
+            <Logo label={es.brand} className="h-4 w-auto text-tertiary" />
           </span>
         </div>
       </div>

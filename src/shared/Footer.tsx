@@ -51,7 +51,7 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-[1200px] px-5 pt-16 md:px-10 md:pt-24">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:gap-8">
           <div className="col-span-2 md:col-span-1">
-            <Logo className="h-10 w-10" />
+            <Logo className="h-10 w-auto text-white" />
             <p className="mt-5 text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-white">
               {es.slogan}
             </p>
@@ -72,12 +72,9 @@ export default function Footer() {
           <span>{t.privacy}</span>
         </div>
       </div>
-      <p
-        aria-hidden
-        className="mx-auto -mb-[0.22em] max-w-[1200px] reveal-on-scroll px-5 text-[clamp(5rem,24vw,19rem)] leading-[0.8] font-bold tracking-[-0.06em] text-white/[.07] select-none md:px-10"
-      >
-        {es.brand}
-      </p>
+      <div className="mx-auto max-w-[1200px] px-5 md:px-10">
+        <Logo mono className="-mb-[2%] h-auto w-full text-white/[.07]" />
+      </div>
     </footer>
   )
 }

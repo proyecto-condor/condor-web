@@ -79,7 +79,7 @@
   }
 
   --animate-text-in: text-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  --animate-logo-in: logo-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-logo-in: logo-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-pulse-dot: pulse-dot 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
 
   /* The hero's scene (`landing/BlockScene`): one 10s loop. The SMS arrives, its link is tapped, Cóndor's block sheet
@@ -190,8 +190,8 @@
   @keyframes logo-in {
     from {
       opacity: 0;
-      scale: 0.6;
-      rotate: -12deg;
+      translate: 0 6px;
+      filter: blur(4px);
     }
   }
   @keyframes pulse-dot {

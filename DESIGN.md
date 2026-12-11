@@ -46,6 +46,10 @@ Label          value                           (Prop rows)
 
 - Always defanged (`hxxps://pagos-emcali[.]st`), monospace, never a link, not selectable (`ds/Defanged`). The only external links on a site page are its public sources, and only `https`.
 
+## Logo
+
+One SVG (`ds/Logo`): the word _Cóndor_ in a book serif (Instrument Serif, outlined), with a condor gliding as the accent of its "ó", in `brand` red. No tile, no box behind it. The letters take the text color (ink on light, white on dark); `mono` paints the condor too (watermarks). The favicon (`public/logo.svg`) is the "ó" alone. Redraw both with `scripts/logo/draw.py`.
+
 ## Color
 
 Tokens in `@theme` (`src/index.css`); never a hex value in a component except the brand tiles' data.
@@ -67,7 +71,7 @@ Tokens in `@theme` (`src/index.css`); never a hex value in a component except th
 | Fraud (reported, confirmed)           | `danger` `#ff3b30` dot · `danger-ink` text                                       |
 | Legitimate (corrected false positive) | `safe` dot · `safe-ink` text                                                     |
 | Down / no reports                     | gray dot · `secondary` text                                                      |
-| Brand                                 | `brand` — only inside the logo                                                   |
+| Brand                                 | `brand` — only the condor of the logo                                            |
 | Impersonated brands                   | their real marks (`public/brands/`), only on the home (`landing/data/brands.ts`) |
 
 ## Type

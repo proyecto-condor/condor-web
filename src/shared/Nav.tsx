@@ -18,10 +18,9 @@ export default function Nav({ page }: { page: NavPage }) {
           href={PATHS.home}
           aria-label={es.brandFull}
           aria-current={page === 'home' ? 'page' : undefined}
-          className="flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+          className="flex items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-black/20"
         >
-          <Logo className="h-8 w-8 animate-logo-in" />
-          <span className="text-[19px] font-semibold tracking-[-0.03em] text-ink">{es.brand}</span>
+          <Logo className="h-[30px] w-auto animate-logo-in text-ink md:h-[34px]" />
         </a>
         <nav aria-label={t.menu} className="flex items-center gap-6">
           <a
