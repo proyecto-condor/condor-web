@@ -16,7 +16,7 @@ How Cóndor looks and feels. Adapted from Talkia's `DESIGN.md` ([ADR 0006](docs/
 One screen, no scroll (`h-dvh`, `overflow-hidden`). Little on screen, all of it moving, subtly:
 
 - The nav: mark + name on the left; the open data as gray text and the search as a white `SoftPill` on the right.
-- The headline in the display serif (`font-display`), centered, plain words except one: the "a" of _fraude_ is the real mark of an impersonated brand on a white tile, stamped with a red ✕, cycling (`landing/Headline.tsx`). Screen readers read the plain sentence (`aria-label`).
+- The headline in the display serif (`font-display`), centered, two lines ("Un · mundo · / sin · fraude."), with the official app icons of brands impersonated in the open data set between the words, full-bleed (the icon is the tile), cycling one slot after another (`landing/Headline.tsx`, icons in `public/impersonated/apps/`). Screen readers read the plain sentence (`aria-label`).
 - One `SoftPill` per kind of device, side by side: equal choices, none primary.
 - The phone rising from the bottom edge where Cóndor stops a fake SMS (`BlockScene live`, one CSS loop): a light frame, the sender's real mark, and the block card popping up mid-screen (never at the foot: the edge crops it). Its width follows the viewport height so the card always shows. Two more phones blurred behind it, floating out of phase.
 - From `lg`, two liquid-glass figures float over the blurred phones, counting up (`landing/Stat`, CSS `@property`), each with a bare colored glyph (no tile behind it): fraudulent sites, and frauds prevented once the apps report blocks (the impersonated brands until then). Real numbers only, from `shared/siteStats`; never estimates.

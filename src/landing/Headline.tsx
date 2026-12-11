@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { es } from '@/i18n/es'
 import { APPS } from './data/brands'
 
-/** How many lines (and icons) the headline has; `APPS.length` must not divide by it so the three always differ */
-const SLOTS = 3
+/** Icons in the headline (the `{}` of `es.home.lines`); fewer than `APPS.length` so the ones on screen always differ */
+const SLOTS = es.home.lines.join('').split('{}').length - 1
 
 /**
  * One app icon set in the line like a word, full-bleed. When `tick` changes the next icon pops in, each slot a beat
@@ -25,8 +25,8 @@ function AppSlot({ tick, slot }: { tick: number; slot: number }) {
 }
 
 /**
- * "Un mundo sin fraude para todos", three lines with the official app icon of an impersonated brand between the two
- * words of each, cycling (Mobbin-like). Starts on the same icons prerendered and hydrated; the cycle begins after.
+ * "Un mundo sin fraude" in two lines with the official app icons of impersonated brands set between the words,
+ * cycling (Mobbin-like). Starts on the same icons prerendered and hydrated; the cycle begins after.
  * Screen readers read the plain sentence.
  */
 export default function Headline() {
@@ -41,13 +41,19 @@ export default function Headline() {
       aria-label={es.home.title}
       className="text-center font-display text-[clamp(2.6rem,min(7.6vw,8.4vh),5.6rem)] leading-[1.04] tracking-[-0.035em] text-ink"
     >
-      {es.home.lines.map(([before, after], slot) => (
-        <span key={slot} aria-hidden className="block whitespace-nowrap">
-          {before}
-          <AppSlot tick={tick} slot={slot} />
-          {after}
-        </span>
-      ))}
+      {es.home.lines.map((line, row) => {
+        const before = es.home.lines.slice(0, row).join('').split('{}').length - 1
+        return (
+          <span key={row} aria-hidden className="block whitespace-nowrap">
+            {line.split('{}').map((words, i) => (
+              <span key={i}>
+                {i > 0 && <AppSlot tick={tick} slot={before + i - 1} />}
+                {words.trim()}
+              </span>
+            ))}
+          </span>
+        )
+      })}
     </h1>
   )
 }
