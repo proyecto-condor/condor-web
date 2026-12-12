@@ -106,4 +106,4 @@ Read [`DESIGN.md`](DESIGN.md) before creating or restyling a page. In short:
 
 ## Commands
 
-`pnpm dev` · `pnpm build` (client + SSR + prerender to `dist/`) · `pnpm preview` · `pnpm fmt` / `pnpm fmt:check` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm sites:sync`. Done = `pnpm fmt:check && pnpm lint && pnpm typecheck && pnpm test`. The dev and preview servers are named `condor-web` (`vite.config.ts`).
+`pnpm dev` · `pnpm build` (client + SSR + prerender to `dist/`) · `pnpm preview` · `pnpm fmt` / `pnpm fmt:check` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm test:e2e` and `pnpm lighthouse` (after `pnpm build`) · `pnpm sites:sync`. Done = `pnpm fmt:check && pnpm lint && pnpm typecheck && pnpm test`. The dev and preview servers are named `condor-web` (`vite.config.ts`).
