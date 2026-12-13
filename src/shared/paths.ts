@@ -9,7 +9,7 @@ export const PATHS = {
 } as const
 
 /** Query parameters a page reads */
-export const QUERY = { search: 'q', report: 'link', country: 'country' } as const
+export const QUERY = { search: 'q', report: 'link' } as const
 
 const GITHUB = 'https://github.com/proyecto-condor'
 
