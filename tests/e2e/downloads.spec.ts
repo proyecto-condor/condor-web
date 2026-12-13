@@ -6,6 +6,8 @@ import { installers } from '../../src/shared/downloads/catalog'
 test('downloads are prerendered with truthful availability and complete metadata', async ({
   page,
 }) => {
+  // Audit final text colors, not a transient frame of the entrance animation.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/downloads/')
   await expect(page.getByRole('heading', { name: es.downloads.title, exact: true })).toBeVisible()
   for (const platform of ['android', 'windows'] as const) {
