@@ -1,4 +1,7 @@
 import { devices, expect, test } from '@playwright/test'
+import { installers } from '../../src/shared/downloads/catalog'
+import { es } from '../../src/i18n/es'
+import { primaryInstaller } from '../../src/shared/downloads/rules/releases'
 
 const BUDGET_BYTES = 100 * 1024
 
@@ -18,15 +21,28 @@ test('the home transfers less than 100 KB (§4)', async ({ page }) => {
 test.describe('from an Android phone', () => {
   test.use({ userAgent: devices['Pixel 5'].userAgent })
 
-  test('acceptance criterion 1: the first screen offers the Android installer', async ({
+  test('WD-1: the phone pill opens the Android installer, or the downloads page while there is none', async ({
     page,
   }) => {
-    // The home shows equal pills per device by design (DESIGN.md), WD-1 asks for one main button with the right
-    // installer, and no installer is published yet (#3). When both are settled this test passes and this line goes.
-    test.fail(true, 'https://github.com/proyecto-condor/condor-web/issues/3')
     await page.goto('/')
-    const installers = page.locator('a[href$=".apk"], a[href^="https://play.google.com/"]')
-    await expect(installers).toHaveCount(1)
-    await expect(installers).toBeInViewport()
+    await expect(page.getByRole('link', { name: es.home.phone })).toHaveAttribute(
+      'href',
+      primaryInstaller(installers, 'android')?.url ?? '/downloads/',
+    )
+    await expect(page.getByRole('link', { name: es.home.computer })).toHaveAttribute(
+      'href',
+      '/downloads/',
+    )
+  })
+})
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('both device pills open the downloads page', async ({ page }) => {
+    await page.goto('/')
+    for (const name of [es.home.phone, es.home.computer]) {
+      await expect(page.getByRole('link', { name })).toHaveAttribute('href', '/downloads/')
+    }
   })
 })

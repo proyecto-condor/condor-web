@@ -18,6 +18,7 @@ flowchart LR
 | Route             | Page                                                   | Area               |
 | ----------------- | ------------------------------------------------------ | ------------------ |
 | `/`               | Home: one screen, no scroll                            | `landing/`         |
+| `/downloads`      | Installer metadata and installation steps (WD-2…WD-4)  | `downloads/`       |
 | `/search?q=`      | Check a link or pasted SMS (WS-1…WS-3)                 | `search/`          |
 | `/site/<domain>/` | One page per reported site, indexable (WS-4)           | `search/`          |
 | `/report?link=`   | Report a site (for now, to the open data's issue form) | `report/`          |
@@ -25,6 +26,8 @@ flowchart LR
 | `/404`            | Not found                                              | `src/NotFound.tsx` |
 
 ## Build
+
+Before the bundle, `pnpm releases:sync` reads public GitHub Releases into the shared installer catalog. No stable release means coming soon; incomplete metadata and API failures stop the build. `pnpm build:offline` uses the existing catalog for fixture tests.
 
 1. `vite build`: the client bundle (`src/main.tsx`), and the search index as its own chunk.
 2. `vite build --ssr src/entry-server.tsx`: `pages()` lists every route (one per reported site), `render()` renders one.

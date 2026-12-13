@@ -1,24 +1,12 @@
 import { es } from '@/i18n/es'
-import SoftPill from '@/ds/SoftPill'
+import DevicePills from './DevicePills'
 import Nav from '@/shared/Nav'
-import { LINKS } from '@/shared/paths'
 import BlockScene from '@/shared/BlockScene'
 import IconHeadline from '@/shared/IconHeadline'
 import Stat from './Stat'
 import { SCENES } from '@/shared/data/brands'
 import { useCountry } from '@/shared/country'
 import { SITE_STATS } from '@/shared/siteStats'
-
-const PhoneGlyph = () => (
-  <svg
-    viewBox="0 0 24 24"
-    aria-hidden
-    className="h-[18px] w-[18px] fill-none stroke-current stroke-[1.9]"
-  >
-    <rect x="6.5" y="2.5" width="11" height="19" rx="2.6" />
-    <path d="M10.5 18.5h3" strokeLinecap="round" />
-  </svg>
-)
 
 const BlockedGlyph = () => (
   <svg viewBox="0 0 24 24" className="h-8 w-8 text-danger">
@@ -47,22 +35,6 @@ const SavedGlyph = () => (
   </svg>
 )
 
-const ComputerGlyph = () => (
-  <svg
-    viewBox="0 0 24 24"
-    aria-hidden
-    className="h-[18px] w-[18px] fill-none stroke-current stroke-[1.9]"
-  >
-    <rect x="3" y="4" width="18" height="12" rx="2" />
-    <path d="M8.5 20h7M12 16v4" strokeLinecap="round" />
-  </svg>
-)
-
-/**
- * The home is one screen, no scroll (Wabi-like): the nav, the headline, one pill per kind of device, and the phone
- * where Cóndor stops a fake SMS rising from the bottom edge, with two more phones blurred behind it, floating. Little
- * on screen, all of it moving.
- */
 export default function Home() {
   const t = es.home
   const scenes = SCENES[useCountry()]
@@ -78,12 +50,7 @@ export default function Home() {
           style={rise(260)}
           className="mt-[clamp(1.25rem,4vh,2.25rem)] flex animate-text-in flex-wrap items-center justify-center gap-3 motion-reduce:animate-none"
         >
-          <SoftPill href={LINKS.appsReleases} icon={<PhoneGlyph />}>
-            {t.phone}
-          </SoftPill>
-          <SoftPill href={LINKS.desktopReleases} icon={<ComputerGlyph />}>
-            {t.computer}
-          </SoftPill>
+          <DevicePills />
         </div>
 
         <Stat

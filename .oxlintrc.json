@@ -47,7 +47,8 @@
                   "@/companies/*",
                   "@/how-it-works/*",
                   "@/privacy/*",
-                  "@/learn/*"
+                  "@/learn/*",
+                  "@/downloads/*"
                 ],
                 "message": "shared/ never imports an area"
               }
@@ -70,7 +71,8 @@
                   "@/companies/*",
                   "@/how-it-works/*",
                   "@/privacy/*",
-                  "@/learn/*"
+                  "@/learn/*",
+                  "@/downloads/*"
                 ],
                 "message": "areas never import each other: move what both need to shared/"
               }
@@ -93,7 +95,8 @@
                   "@/companies/*",
                   "@/how-it-works/*",
                   "@/privacy/*",
-                  "@/learn/*"
+                  "@/learn/*",
+                  "@/downloads/*"
                 ],
                 "message": "areas never import each other: move what both need to shared/"
               }
@@ -116,7 +119,8 @@
                   "@/companies/*",
                   "@/how-it-works/*",
                   "@/privacy/*",
-                  "@/learn/*"
+                  "@/learn/*",
+                  "@/downloads/*"
                 ],
                 "message": "areas never import each other: move what both need to shared/"
               }
@@ -139,7 +143,8 @@
                   "@/report/*",
                   "@/how-it-works/*",
                   "@/privacy/*",
-                  "@/learn/*"
+                  "@/learn/*",
+                  "@/downloads/*"
                 ],
                 "message": "areas never import each other: move what both need to shared/"
               }
@@ -162,7 +167,8 @@
                   "@/report/*",
                   "@/companies/*",
                   "@/privacy/*",
-                  "@/learn/*"
+                  "@/learn/*",
+                  "@/downloads/*"
                 ],
                 "message": "areas never import each other: move what both need to shared/"
               }
@@ -185,7 +191,8 @@
                   "@/report/*",
                   "@/companies/*",
                   "@/how-it-works/*",
-                  "@/learn/*"
+                  "@/learn/*",
+                  "@/downloads/*"
                 ],
                 "message": "areas never import each other: move what both need to shared/"
               }
@@ -208,9 +215,34 @@
                   "@/report/*",
                   "@/companies/*",
                   "@/how-it-works/*",
-                  "@/privacy/*"
+                  "@/privacy/*",
+                  "@/downloads/*"
                 ],
                 "message": "areas never import each other: move what both need to shared/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/downloads/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/landing/*",
+                  "@/search/*",
+                  "@/report/*",
+                  "@/companies/*",
+                  "@/how-it-works/*",
+                  "@/privacy/*",
+                  "@/learn/*"
+                ],
+                "message": "areas never import each other"
               }
             ]
           }

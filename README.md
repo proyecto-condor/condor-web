@@ -67,7 +67,7 @@ The Cóndor website: where people protect themselves, check links and report fra
 ```sh
 pnpm install
 pnpm dev          # dev server
-pnpm build        # client + SSR build + prerender to dist/
+pnpm build        # Sync public release metadata, then client + SSR build + prerender to dist/
 ```
 
 Done = `pnpm fmt:check && pnpm lint && pnpm typecheck && pnpm test`.

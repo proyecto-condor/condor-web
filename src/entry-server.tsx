@@ -14,6 +14,7 @@ const index = sites as unknown as SiteIndexEntry[]
 export function pages(): { path: string; data: PageData }[] {
   return [
     { path: PATHS.home, data: {} },
+    { path: PATHS.downloads, data: {} },
     { path: PATHS.search, data: {} },
     { path: PATHS.report, data: {} },
     { path: PATHS.companies, data: {} },

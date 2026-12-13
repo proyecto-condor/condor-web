@@ -1,6 +1,7 @@
 /** Every route of the site and every outside address it links to: one place, so a rename changes one line */
 export const PATHS = {
   home: '/',
+  downloads: '/downloads/',
   search: '/search',
   report: '/report',
   companies: '/companies',
@@ -27,6 +28,4 @@ export const LINKS = {
   security: `${GITHUB}/condor-web/blob/main/SECURITY.md`,
   // where a person who already handed over data files a complaint, per country (WR-4)
   complaint: { CO: 'https://caivirtual.policia.gov.co', EC: 'https://www.fiscalia.gob.ec' },
-  appsReleases: `${GITHUB}/condor-apps/releases`,
-  desktopReleases: `${GITHUB}/condor-desktop/releases`,
 } as const

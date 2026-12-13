@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts",
+    "build": "pnpm releases:sync && pnpm build:offline",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "oxlint",
@@ -13,7 +13,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lighthouse": "tsx scripts/lighthouse.ts",
-    "sites:sync": "tsx scripts/build-sites-index.ts"
+    "sites:sync": "tsx scripts/build-sites-index.ts",
+    "build:offline": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts",
+    "releases:sync": "tsx scripts/releases/sync.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

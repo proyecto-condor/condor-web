@@ -6,6 +6,7 @@ export const COUNTRY_PATHS = [PATHS.home, PATHS.report, PATHS.companies, PATHS.l
 
 export type Route =
   | { page: 'home'; country?: Country }
+  | { page: 'downloads' }
   | { page: 'search' }
   | { page: 'report'; country?: Country }
   | { page: 'companies'; country?: Country }
@@ -31,6 +32,7 @@ export function parseRoute(pathname: string): Route {
       ? { ...route, country }
       : { page: 'notFound' }
   }
+  if (`${path}/` === PATHS.downloads) return { page: 'downloads' }
   if (path === PATHS.home) return { page: 'home' }
   if (path === PATHS.search) return { page: 'search' }
   if (path === PATHS.report) return { page: 'report' }
