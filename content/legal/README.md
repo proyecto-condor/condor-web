@@ -1,3 +1,3 @@
 # `content/legal`
 
-Privacy policy (what leaves the phone: only `{ hash, hour }`) and terms. Plain language first; detail after.
+Terms, in plain language. The privacy policy is the `/privacy` page (`src/privacy/`, text in `src/i18n/es.ts`).

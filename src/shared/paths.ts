@@ -4,6 +4,8 @@ export const PATHS = {
   search: '/search',
   report: '/report',
   companies: '/companies',
+  howItWorks: '/how-it-works',
+  privacy: '/privacy',
   // trailing slash: a domain has dots, and without it static hosts read the last label as a file extension
   site: (domain: string) => `/site/${domain}/`,
 } as const
@@ -19,6 +21,7 @@ export const LINKS = {
   records: `${GITHUB}/condor-datos/blob/main/exports/threats.json`,
   brandFiles: `${GITHUB}/condor-datos/tree/main/brands`,
   reportIssue: `${GITHUB}/condor-datos/issues/new?template=nuevo-caso.yml`,
+  falsePositive: `${GITHUB}/condor-datos/issues/new?template=falso-positivo.yml`,
   code: GITHUB,
   security: `${GITHUB}/condor-web/blob/main/SECURITY.md`,
   appsReleases: `${GITHUB}/condor-apps/releases`,

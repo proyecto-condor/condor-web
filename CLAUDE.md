@@ -83,6 +83,8 @@ src/landing/                      the home (one screen) and its data
 src/search/                       /search and /site/<domain>/: pages, components, rules/ (pure + tests), data/sites.json
 src/report/                       /report
 src/companies/                    /companies
+src/how-it-works/                 /how-it-works
+src/privacy/                      /privacy
 src/i18n/es.ts                    every visible string
 scripts/                          sites:sync (index + home counts from condor-datos), prerender
 ```

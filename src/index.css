@@ -82,7 +82,7 @@
   --animate-logo-in: logo-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-pulse-dot: pulse-dot 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
 
-  /* The hero's scene (`landing/BlockScene`): one 10s loop. The SMS arrives, its link is tapped, Cóndor's block sheet
+  /* The hero's scene (`shared/BlockScene`): one 10s loop. The SMS arrives, its link is tapped, Cóndor's block sheet
      slides up over the phone, stays, and slides away before the next round */
   --animate-scene-bubble: scene-bubble 10s var(--ease-rise) infinite;
   --animate-scene-tap: scene-tap 10s ease-out infinite;

@@ -179,6 +179,37 @@ export const es = {
     alerts: 'Alertas por correo o webhook: próximamente.',
   },
 
+  howItWorksPage: {
+    meta: {
+      title: 'Cómo funciona · Proyecto Cóndor',
+      description:
+        'Cómo Cóndor detiene sitios falsos en tu celular o computador, sin ver lo que navegas.',
+    },
+    title: ['Cómo funciona'],
+    line: 'La app está en construcción.',
+    steps: [
+      { label: 'La lista', text: 'Sitios falsos, con su fuente pública.' },
+      { label: 'En tu equipo', text: 'Se actualiza sola.' },
+      { label: 'Al abrir', text: 'El enlace se compara ahí mismo.' },
+    ],
+    correct: 'Pedir corrección',
+  },
+
+  privacyPage: {
+    meta: {
+      title: 'Privacidad · Proyecto Cóndor',
+      description: 'Qué sale de tu equipo cuando usas Cóndor y qué no, en palabras simples.',
+    },
+    title: ['Privacidad'],
+    line: 'La app está en construcción.',
+    rows: [
+      { label: 'Lo que navegas', text: 'No sale de tu equipo.' },
+      { label: 'Al bloquear', text: 'Sale un código del sitio y la hora.' },
+      { label: 'Dirección IP', text: 'Indica el país y se descarta.' },
+      { label: 'Tus datos', text: 'Sin cuenta, nombre ni correo.' },
+    ],
+  },
+
   notFound: {
     meta: {
       title: 'Página no encontrada · Proyecto Cóndor',
@@ -194,6 +225,8 @@ export const es = {
     data: 'Datos',
     project: 'Proyecto',
     openData: 'Base abierta',
+    howItWorks: 'Cómo funciona',
+    privacyLink: 'Privacidad',
     code: 'Código',
     security: 'Seguridad',
     privacy: 'No guardamos tu historial de navegación.',

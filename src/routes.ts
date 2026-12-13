@@ -5,6 +5,8 @@ export type Route =
   | { page: 'search' }
   | { page: 'report' }
   | { page: 'companies' }
+  | { page: 'howItWorks' }
+  | { page: 'privacy' }
   | { page: 'site'; domain: string }
   | { page: 'notFound' }
 
@@ -17,6 +19,8 @@ export function parseRoute(pathname: string): Route {
   if (path === PATHS.search) return { page: 'search' }
   if (path === PATHS.report) return { page: 'report' }
   if (path === PATHS.companies) return { page: 'companies' }
+  if (path === PATHS.howItWorks) return { page: 'howItWorks' }
+  if (path === PATHS.privacy) return { page: 'privacy' }
   const site = SITE.exec(path)
   if (site?.[1]) return { page: 'site', domain: decodeURIComponent(site[1]).toLowerCase() }
   return { page: 'notFound' }
