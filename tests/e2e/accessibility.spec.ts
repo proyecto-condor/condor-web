@@ -23,21 +23,24 @@ const pages: [string, (page: Page) => Promise<void>][] = [
     (page) => page.goto('/site/bonomujergov.co/').then(() => undefined),
   ],
   ['report', (page) => page.goto('/report/').then(() => undefined)],
+  ['how it works', (page) => page.goto('/how-it-works/').then(() => undefined)],
+  ['privacy', (page) => page.goto('/privacy/').then(() => undefined)],
 ]
 
 const scan = (page: Page) => new AxeBuilder({ page }).withTags(WCAG_AA)
 
 for (const [name, open] of pages) {
   test(`${name} meets WCAG 2.1 AA, apart from color contrast`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await open(page)
     const { violations } = await scan(page).disableRules(['color-contrast']).analyze()
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([])
   })
 
   test(`${name} meets WCAG 2.1 AA color contrast`, async ({ page }) => {
-    // Known since the React rebuild: several grays sit under 4.5:1. When #11 is fixed this test passes,
-    // Playwright reports it as an unexpected pass, and this line must go.
-    test.fail(true, 'https://github.com/proyecto-condor/condor-web/issues/11')
+    // Inner pages still have contrast failures tracked in #11; the home now passes.
+    test.fail(name !== 'home', 'https://github.com/proyecto-condor/condor-web/issues/11')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await open(page)
     const { violations } = await scan(page).withRules(['color-contrast']).analyze()
     expect(violations).toEqual([])

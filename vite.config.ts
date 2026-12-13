@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
+import securityHeaders from './security-headers.json' with { type: 'json' }
 
 /** Its own name in Activity Monitor / `ps` instead of "node" */
 const processTitle: Plugin = {
@@ -17,6 +18,8 @@ const processTitle: Plugin = {
 
 export default defineConfig({
   plugins: [processTitle, react(), tailwindcss()],
+  // what the host has to send (§4); the dev server can't: Vite's reload needs inline scripts
+  preview: { headers: securityHeaders },
   resolve: {
     // `@/…` = `src/…` (mirrored in tsconfig.app.json `paths`)
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

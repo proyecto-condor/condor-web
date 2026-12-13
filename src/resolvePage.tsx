@@ -1,8 +1,14 @@
 import DownloadsPage from '@/downloads/DownloadsPage'
 import CompaniesPage from '@/companies/CompaniesPage'
 import { companiesMeta } from '@/companies/meta'
+import HowItWorksPage from '@/how-it-works/HowItWorksPage'
+import { howItWorksMeta } from '@/how-it-works/meta'
 import { es } from '@/i18n/es'
 import Home from '@/landing/Home'
+import LearnPage from '@/learn/LearnPage'
+import { learnMeta } from '@/learn/meta'
+import { privacyMeta } from '@/privacy/meta'
+import PrivacyPage from '@/privacy/PrivacyPage'
 import { reportMeta } from '@/report/meta'
 import ReportPage from '@/report/ReportPage'
 import { searchMeta, siteMeta } from '@/search/meta'
@@ -48,6 +54,12 @@ export function resolvePage(
       return { meta: reportMeta, nav: 'report', body: <ReportPage /> }
     case 'companies':
       return { meta: companiesMeta, nav: 'companies', body: <CompaniesPage /> }
+    case 'howItWorks':
+      return { meta: howItWorksMeta, nav: null, body: <HowItWorksPage /> }
+    case 'privacy':
+      return { meta: privacyMeta, nav: null, body: <PrivacyPage /> }
+    case 'learn':
+      return { meta: learnMeta, nav: null, body: <LearnPage /> }
     case 'site':
       return data.site?.domain === route.domain
         ? { meta: siteMeta(data.site), nav: null, body: <SitePage entry={data.site} /> }

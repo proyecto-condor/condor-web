@@ -16,9 +16,9 @@ How Cóndor looks and feels. Adapted from Talkia's `DESIGN.md` ([ADR 0006](docs/
 One screen, no scroll (`h-dvh`, `overflow-hidden`). Little on screen, all of it moving, subtly:
 
 - The nav: mark + name on the left; the companies page (which links the open data) as gray text and the search as a white `SoftPill` on the right.
-- The headline in the display serif (`font-display`), centered, two lines ("Un · mundo · / sin · fraude."), with the official app icons of brands impersonated in the open data set between the words, full-bleed (the icon is the tile), cycling one slot after another (`shared/IconHeadline.tsx`, icons in `public/impersonated/apps/`). Screen readers read the plain sentence (`aria-label`).
+- The headline in the display serif (`font-display`), centered, two lines ("Un · mundo · / sin · fraude."), with the official app icons of brands impersonated in the open data in the visitor's country set between the words, full-bleed (the icon is the tile), cycling one slot after another (`shared/IconHeadline.tsx`, icons in `public/impersonated/apps/`). Screen readers read the plain sentence (`aria-label`).
 - One primary `InkPill` for the detected Android or Windows installer (WD-1). If none is available or the device is unsupported, it opens `/downloads`. Multiple installer variants require an explicit choice there. A quiet secondary link opens versions and other platforms when a direct installer is offered.
-- The phone rising from the bottom edge where Cóndor stops a fake SMS (`BlockScene live`, one CSS loop): a light frame, the sender's real mark, and the block card popping up mid-screen (never at the foot: the edge crops it). Its width follows the viewport height so the card always shows. Two more phones blurred behind it, floating out of phase.
+- The phone rising from the bottom edge where Cóndor stops a fake SMS (`shared/BlockScene live`, one CSS loop): a light frame, the sender's real mark (brands of the visitor's country, never mixed: the `/co/` or `/ec/` address says it, else the browser's time zone; `shared/country.ts`), and the block card popping up mid-screen (never at the foot: the edge crops it). Its width follows the viewport height so the card always shows. Two more phones blurred behind it, floating out of phase.
 - From `lg`, two liquid-glass figures float over the blurred phones, counting up (`landing/Stat`, CSS `@property`), each with a bare colored glyph (no tile behind it): fraudulent sites, and frauds prevented once the apps report blocks (the impersonated brands until then). Real numbers only, from `shared/siteStats`; never estimates.
 - No footer, no sections. If something new needs the home, something else leaves.
 
@@ -43,6 +43,10 @@ Label          value                           (Prop rows)
 - **Dates in words** ("22 de noviembre de 2026"), never `dd/mm/yyyy`. Numbers `tabular-nums`, formatted with `Intl` (`es-CO`).
 
 **`/companies`** speaks in the home's voice, since it is the other page that presents Cóndor: the icon headline, one `SoftPill` per thing a company can open (equal choices), and the two real counts in big figures.
+
+**`/learn`** is one page: a serif headline, then each guide as a site page opens: the kind as dot + word, the address of a real case as the title, what happened, what to do and the source. Cases are only of the visitor's country; a guide without one there says the sign instead.
+
+**`/how-it-works` and `/privacy`** take the home's display serif for their headline (`PageHero serif`), without icons: no brand belongs in those sentences.
 
 ## Malicious addresses
 

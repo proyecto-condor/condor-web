@@ -1,3 +1,4 @@
 # `content/learn`
 
-One guide per file, readable in under 2 minutes. Examples come from real `condor-datos` cases, with defanged URLs.
+The guides live in the site: their text in `src/i18n/es.ts` (all visible text is there) and their real cases in
+`src/learn/examples.ts`. Each one reads in under 2 minutes.

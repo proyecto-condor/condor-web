@@ -45,6 +45,9 @@
                   "@/search/*",
                   "@/report/*",
                   "@/companies/*",
+                  "@/how-it-works/*",
+                  "@/privacy/*",
+                  "@/learn/*",
                   "@/downloads/*"
                 ],
                 "message": "shared/ never imports an area"
@@ -62,7 +65,15 @@
           {
             "patterns": [
               {
-                "group": ["@/search/*", "@/report/*", "@/companies/*", "@/downloads/*"],
+                "group": [
+                  "@/search/*",
+                  "@/report/*",
+                  "@/companies/*",
+                  "@/how-it-works/*",
+                  "@/privacy/*",
+                  "@/learn/*",
+                  "@/downloads/*"
+                ],
                 "message": "areas never import each other: move what both need to shared/"
               }
             ]
@@ -78,7 +89,15 @@
           {
             "patterns": [
               {
-                "group": ["@/landing/*", "@/report/*", "@/companies/*", "@/downloads/*"],
+                "group": [
+                  "@/landing/*",
+                  "@/report/*",
+                  "@/companies/*",
+                  "@/how-it-works/*",
+                  "@/privacy/*",
+                  "@/learn/*",
+                  "@/downloads/*"
+                ],
                 "message": "areas never import each other: move what both need to shared/"
               }
             ]
@@ -94,7 +113,15 @@
           {
             "patterns": [
               {
-                "group": ["@/landing/*", "@/search/*", "@/companies/*", "@/downloads/*"],
+                "group": [
+                  "@/landing/*",
+                  "@/search/*",
+                  "@/companies/*",
+                  "@/how-it-works/*",
+                  "@/privacy/*",
+                  "@/learn/*",
+                  "@/downloads/*"
+                ],
                 "message": "areas never import each other: move what both need to shared/"
               }
             ]
@@ -110,7 +137,87 @@
           {
             "patterns": [
               {
-                "group": ["@/landing/*", "@/search/*", "@/report/*", "@/downloads/*"],
+                "group": [
+                  "@/landing/*",
+                  "@/search/*",
+                  "@/report/*",
+                  "@/how-it-works/*",
+                  "@/privacy/*",
+                  "@/learn/*",
+                  "@/downloads/*"
+                ],
+                "message": "areas never import each other: move what both need to shared/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/how-it-works/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/landing/*",
+                  "@/search/*",
+                  "@/report/*",
+                  "@/companies/*",
+                  "@/privacy/*",
+                  "@/learn/*",
+                  "@/downloads/*"
+                ],
+                "message": "areas never import each other: move what both need to shared/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/privacy/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/landing/*",
+                  "@/search/*",
+                  "@/report/*",
+                  "@/companies/*",
+                  "@/how-it-works/*",
+                  "@/learn/*",
+                  "@/downloads/*"
+                ],
+                "message": "areas never import each other: move what both need to shared/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/learn/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/landing/*",
+                  "@/search/*",
+                  "@/report/*",
+                  "@/companies/*",
+                  "@/how-it-works/*",
+                  "@/privacy/*",
+                  "@/downloads/*"
+                ],
                 "message": "areas never import each other: move what both need to shared/"
               }
             ]
@@ -126,7 +233,15 @@
           {
             "patterns": [
               {
-                "group": ["@/landing/*", "@/search/*", "@/report/*", "@/companies/*"],
+                "group": [
+                  "@/landing/*",
+                  "@/search/*",
+                  "@/report/*",
+                  "@/companies/*",
+                  "@/how-it-works/*",
+                  "@/privacy/*",
+                  "@/learn/*"
+                ],
                 "message": "areas never import each other"
               }
             ]

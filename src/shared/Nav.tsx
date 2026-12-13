@@ -1,6 +1,7 @@
 import { es } from '@/i18n/es'
 import Logo from '@/ds/Logo'
 import SoftPill from '@/ds/SoftPill'
+import { useCountryPath } from './country'
 import { PATHS } from './paths'
 
 export type NavPage = 'home' | 'search' | 'report' | 'companies' | null
@@ -11,11 +12,12 @@ export type NavPage = 'home' | 'search' | 'report' | 'companies' | null
  */
 export default function Nav({ page }: { page: NavPage }) {
   const t = es.nav
+  const to = useCountryPath()
   return (
     <header className="relative z-40 shrink-0">
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-5 md:h-20 md:px-10">
         <a
-          href={PATHS.home}
+          href={to(PATHS.home)}
           aria-label={es.brandFull}
           aria-current={page === 'home' ? 'page' : undefined}
           className="flex items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-black/20"
@@ -24,7 +26,7 @@ export default function Nav({ page }: { page: NavPage }) {
         </a>
         <nav aria-label={t.menu} className="flex items-center gap-6">
           <a
-            href={PATHS.companies}
+            href={to(PATHS.companies)}
             aria-current={page === 'companies' ? 'page' : undefined}
             className="rounded-md text-[14px] font-medium text-secondary outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-black/20"
           >

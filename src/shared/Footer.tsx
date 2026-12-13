@@ -1,5 +1,6 @@
 import { es } from '@/i18n/es'
 import Logo from '@/ds/Logo'
+import { useCountryPath } from './country'
 import { LINKS, PATHS } from './paths'
 
 const YEAR = new Date().getFullYear()
@@ -12,6 +13,7 @@ const YEAR = new Date().getFullYear()
 export default function Footer() {
   const t = es.footer
   const n = es.nav
+  const to = useCountryPath()
   const head = 'text-[13px] font-semibold tracking-[-0.01em] text-white'
   const link =
     'self-start rounded-md text-[15px] tracking-[-0.01em] text-night-text outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/30'
@@ -20,8 +22,8 @@ export default function Footer() {
       t.product,
       [
         [PATHS.search, n.search],
-        [PATHS.report, n.report],
-        [PATHS.companies, n.companies],
+        [to(PATHS.report), n.report],
+        [to(PATHS.companies), n.companies],
         [PATHS.downloads, es.downloads.title],
       ],
     ],
@@ -29,6 +31,9 @@ export default function Footer() {
     [
       t.project,
       [
+        [PATHS.howItWorks, t.howItWorks],
+        [to(PATHS.learn), t.learn],
+        [PATHS.privacy, t.privacyLink],
         [LINKS.code, t.code],
         [LINKS.security, t.security],
       ],
