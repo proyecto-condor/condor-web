@@ -11,6 +11,8 @@
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lighthouse": "tsx scripts/lighthouse.ts",
     "sites:sync": "tsx scripts/build-sites-index.ts"
   },
   "dependencies": {
@@ -18,11 +20,15 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.48.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.8.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "tailwindcss": "^4.3.5",
