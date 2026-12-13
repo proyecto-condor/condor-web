@@ -13,5 +13,5 @@ Binaries are published, signed, in the GitHub Releases of `condor-apps` and `con
 
 ## Consequences
 
-- The download links point at the releases pages (`shared/paths.ts` › `LINKS`); when releases exist, the build reads them to show version and hash.
-- Android is also offered through the Play Store.
+- The build reads the latest stable releases and validates uploaded APK/MSI assets, including their GitHub SHA-256 digests. `/downloads` shows version, date, size and hash. No release means coming soon; invalid metadata fails the build. Digests do not replace publisher code signing.
+- Android will also be offered through the Play Store once the official listing exists; do not fabricate a store URL.

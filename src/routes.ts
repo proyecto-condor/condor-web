@@ -2,6 +2,7 @@ import { PATHS } from '@/shared/paths'
 
 export type Route =
   | { page: 'home' }
+  | { page: 'downloads' }
   | { page: 'search' }
   | { page: 'report' }
   | { page: 'companies' }
@@ -13,6 +14,7 @@ const SITE = /^\/site\/([^/]+)\/?$/
 /** The page for a path; the site's routes are only the ones in `PATHS` */
 export function parseRoute(pathname: string): Route {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  if (`${path}/` === PATHS.downloads) return { page: 'downloads' }
   if (path === PATHS.home) return { page: 'home' }
   if (path === PATHS.search) return { page: 'search' }
   if (path === PATHS.report) return { page: 'report' }

@@ -4,6 +4,8 @@ import { parseRoute } from './routes'
 describe('parseRoute', () => {
   it('maps each page path, with or without a trailing slash', () => {
     expect(parseRoute('/')).toEqual({ page: 'home' })
+    expect(parseRoute('/downloads')).toEqual({ page: 'downloads' })
+    expect(parseRoute('/downloads/')).toEqual({ page: 'downloads' })
     expect(parseRoute('/search')).toEqual({ page: 'search' })
     expect(parseRoute('/search/')).toEqual({ page: 'search' })
     expect(parseRoute('/report')).toEqual({ page: 'report' })

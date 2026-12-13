@@ -9,8 +9,6 @@ export const es = {
     search: 'Revisar un enlace',
     report: 'Reportar',
     companies: 'Empresas',
-    phone: 'Celular',
-    computer: 'Computador',
     menu: 'Secciones',
   },
 
@@ -34,8 +32,6 @@ export const es = {
       prevented: 'fraudes prevenidos',
       brands: 'marcas suplantadas',
     },
-    phone: 'Para tu celular',
-    computer: 'Para tu computador',
     scenes: {
       label: 'Ejemplo: un SMS falso y Cóndor bloqueando su enlace',
       when: 'Hoy 9:41',
@@ -60,6 +56,41 @@ export const es = {
           link: 'accesodigital-bancolombia[.]replit[.]app',
         },
       },
+    },
+  },
+
+  downloads: {
+    meta: {
+      title: 'Descargar Cóndor · Proyecto Cóndor',
+      description:
+        'Protección gratuita contra sitios fraudulentos. Descargas oficiales de Cóndor para Android y Windows.',
+    },
+    title: 'Descargar Cóndor',
+    line: 'Protección gratuita contra sitios fraudulentos, sin anuncios ni suscripciones.',
+    seeDownloads: 'Ver descargas',
+    details: 'Versiones y otras plataformas',
+    platforms: { android: 'Android', windows: 'Windows' },
+    downloadFor: { android: 'Descargar para Android', windows: 'Descargar para Windows' },
+    soon: 'Próximamente',
+    otherPlatforms: 'Otras plataformas',
+    future: ['iOS', 'macOS', 'Linux'],
+    version: 'Versión',
+    date: 'Publicado',
+    size: 'Tamaño',
+    hash: 'SHA-256',
+    megabytes: (value: string) => `${value} MB`,
+    install: 'Cómo instalar',
+    steps: {
+      android: [
+        'Descarga el archivo APK de Cóndor desde el botón de esta página.',
+        'Abre el archivo y, si Android lo solicita, permite la instalación desde ese navegador. Desactiva ese permiso después.',
+        'Abre Cóndor y sigue los pasos para activar la protección.',
+      ],
+      windows: [
+        'Descarga el instalador de Cóndor desde el botón de esta página.',
+        'Abre el archivo MSI y sigue los pasos del instalador.',
+        'Abre Cóndor y comprueba que la protección esté activa.',
+      ],
     },
   },
 

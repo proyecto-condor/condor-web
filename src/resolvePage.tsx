@@ -1,3 +1,4 @@
+import DownloadsPage from '@/downloads/DownloadsPage'
 import CompaniesPage from '@/companies/CompaniesPage'
 import { companiesMeta } from '@/companies/meta'
 import { es } from '@/i18n/es'
@@ -35,6 +36,12 @@ export function resolvePage(
   switch (route.page) {
     case 'home':
       return { meta: homeMeta, nav: 'home', body: <Home />, bare: true }
+    case 'downloads':
+      return {
+        meta: { ...es.downloads.meta, path: PATHS.downloads },
+        nav: null,
+        body: <DownloadsPage />,
+      }
     case 'search':
       return { meta: searchMeta, nav: 'search', body: <SearchPage /> }
     case 'report':
