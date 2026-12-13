@@ -14,6 +14,7 @@ pnpm build && pnpm lighthouse   # acceptance criterion 5
 | `report.spec.ts`        | The `/report` bridge: the link arrives defanged                                                            |
 | `accessibility.spec.ts` | WCAG 2.1 AA with axe on every page                                                                         |
 | `home.spec.ts`          | The home's 100 KB budget (§4) and acceptance criterion 1                                                   |
+| `security.spec.ts`      | §4: the security headers, and that no page breaks its Content-Security-Policy                              |
 
 `scripts/lighthouse.ts` judges the median of three runs per page.
 
