@@ -15,6 +15,7 @@ export function pages(): { path: string; data: PageData }[] {
     { path: PATHS.home, data: {} },
     { path: PATHS.search, data: {} },
     { path: PATHS.report, data: {} },
+    { path: PATHS.companies, data: {} },
     ...index.filter(hasSitePage).map((site) => ({ path: PATHS.site(site.domain), data: { site } })),
     { path: '/404', data: {} },
   ]

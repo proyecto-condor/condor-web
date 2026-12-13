@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react'
-import { es } from '@/i18n/es'
-import { APPS } from './data/brands'
+import { APPS } from './data/apps'
 
-/** Icons in the headline (the `{}` of `es.home.lines`); fewer than `APPS.length` so the ones on screen always differ */
-const SLOTS = es.home.lines.join('').split('{}').length - 1
+/** How many icons a text asks for (its `{}`) */
+const slotsIn = (lines: readonly string[]) => lines.join('').split('{}').length - 1
 
 /**
  * One app icon set in the line like a word, full-bleed. When `tick` changes the next icon pops in, each slot a beat
  * after the previous one (`delay`).
  */
-function AppSlot({ tick, slot }: { tick: number; slot: number }) {
-  const app = APPS[(tick * SLOTS + slot) % APPS.length]!
+function AppSlot({ tick, slot, slots }: { tick: number; slot: number; slots: number }) {
+  const app = APPS[(tick * slots + slot) % APPS.length]!
   return (
     <span className="relative mx-[0.16em] inline-block h-[0.8em] w-[0.8em] align-[-0.06em]">
       <img
@@ -25,11 +24,18 @@ function AppSlot({ tick, slot }: { tick: number; slot: number }) {
 }
 
 /**
- * "Un mundo sin fraude" in two lines with the official app icons of impersonated brands set between the words,
- * cycling (Mobbin-like). Starts on the same icons prerendered and hydrated; the cycle begins after.
- * Screen readers read the plain sentence.
+ * A headline in the display serif with the official app icons of impersonated brands set between the words (its
+ * `{}`, fewer than `APPS.length` so the ones on screen differ), cycling (Mobbin-like). Starts on the same icons
+ * prerendered and hydrated; the cycle begins after. Screen readers read `label`, the plain sentence.
  */
-export default function Headline() {
+export default function IconHeadline({
+  lines,
+  label,
+}: {
+  lines: readonly string[]
+  label: string
+}) {
+  const slots = slotsIn(lines)
   const [tick, setTick] = useState(0)
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -38,16 +44,16 @@ export default function Headline() {
   }, [])
   return (
     <h1
-      aria-label={es.home.title}
+      aria-label={label}
       className="text-center font-display text-[clamp(2.6rem,min(7.6vw,8.4vh),5.6rem)] leading-[1.04] tracking-[-0.035em] text-ink"
     >
-      {es.home.lines.map((line, row) => {
-        const before = es.home.lines.slice(0, row).join('').split('{}').length - 1
+      {lines.map((line, row) => {
+        const before = slotsIn(lines.slice(0, row))
         return (
           <span key={row} aria-hidden className="block whitespace-nowrap">
             {line.split('{}').map((words, i) => (
               <span key={i}>
-                {i > 0 && <AppSlot tick={tick} slot={before + i - 1} />}
+                {i > 0 && <AppSlot tick={tick} slot={before + i - 1} slots={slots} />}
                 {words.trim()}
               </span>
             ))}

@@ -21,6 +21,7 @@ flowchart LR
 | `/search?q=`      | Check a link or pasted SMS (WS-1…WS-3)                 | `search/`          |
 | `/site/<domain>/` | One page per reported site, indexable (WS-4)           | `search/`          |
 | `/report?link=`   | Report a site (for now, to the open data's issue form) | `report/`          |
+| `/companies`      | Open data for brands and providers (WE-1, WE-3)        | `companies/`       |
 | `/404`            | Not found                                              | `src/NotFound.tsx` |
 
 ## Build

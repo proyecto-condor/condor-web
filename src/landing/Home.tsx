@@ -3,7 +3,7 @@ import SoftPill from '@/ds/SoftPill'
 import Nav from '@/shared/Nav'
 import { LINKS } from '@/shared/paths'
 import BlockScene from './BlockScene'
-import Headline from './Headline'
+import IconHeadline from '@/shared/IconHeadline'
 import Stat from './Stat'
 import { SITE_STATS } from '@/shared/siteStats'
 
@@ -69,7 +69,7 @@ export default function Home() {
       <Nav page="home" />
       <main className="relative flex min-h-0 flex-1 flex-col items-center px-5 pt-[clamp(0.5rem,4vh,3rem)]">
         <div style={rise(60)} className="animate-text-in motion-reduce:animate-none">
-          <Headline />
+          <IconHeadline lines={t.lines} label={t.title} />
         </div>
         <div
           style={rise(260)}

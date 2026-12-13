@@ -11,7 +11,7 @@ Before adding, moving or sharing code: **do these pieces change together?** What
 
 ## How the site is laid out
 
-- **Areas**: `landing/`, `search/`, `report/`, each with its components, `rules/` and `data/` next to the page that uses them. Imports are relative inside an area and `@/…` between layers.
+- **Areas**: `landing/`, `search/`, `report/`, `companies/`, each with its components, `rules/` and `data/` next to the page that uses them. Imports are relative inside an area and `@/…` between layers.
 - **Dependency direction**: `ds/` has no domain and imports nothing from the site. `shared/` (site chrome, paths, things two areas need) never imports an area. Areas never import each other: what two areas need moves down to `shared/`. Only `src/resolvePage.tsx` (the composition root) and the entries know every area. oxlint enforces all of it (`no-restricted-imports` overrides in `.oxlintrc.json`).
 - **One source**: routes and outside links in `shared/paths.ts`; every visible string in `i18n/es.ts`; colors, fonts and animations as `@theme` tokens in `index.css`.
 - Something moves to `ds/` when it is truly generic, not because two pages look alike today.
