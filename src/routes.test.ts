@@ -12,6 +12,18 @@ describe('parseRoute', () => {
     expect(parseRoute('/privacy/')).toEqual({ page: 'privacy' })
   })
 
+  it('reads the country of a country address', () => {
+    expect(parseRoute('/ec/')).toEqual({ page: 'home', country: 'EC' })
+    expect(parseRoute('/co')).toEqual({ page: 'home', country: 'CO' })
+    expect(parseRoute('/ec/report/')).toEqual({ page: 'report', country: 'EC' })
+    expect(parseRoute('/co/companies')).toEqual({ page: 'companies', country: 'CO' })
+  })
+
+  it('has no country address for the pages that are the same everywhere', () => {
+    expect(parseRoute('/ec/search')).toEqual({ page: 'notFound' })
+    expect(parseRoute('/ecuador')).toEqual({ page: 'notFound' })
+  })
+
   it('reads the domain of a site page in lowercase', () => {
     expect(parseRoute('/site/Pagos-Emcali.st')).toEqual({ page: 'site', domain: 'pagos-emcali.st' })
   })

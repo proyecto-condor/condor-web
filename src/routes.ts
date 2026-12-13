@@ -1,10 +1,14 @@
+import { COUNTRIES, countryPath, type Country } from '@/shared/country'
 import { PATHS } from '@/shared/paths'
 
+/** The pages with content of their own per country, also served under `/co` and `/ec` */
+export const COUNTRY_PATHS = [PATHS.home, PATHS.report, PATHS.companies] as const
+
 export type Route =
-  | { page: 'home' }
+  | { page: 'home'; country?: Country }
   | { page: 'search' }
-  | { page: 'report' }
-  | { page: 'companies' }
+  | { page: 'report'; country?: Country }
+  | { page: 'companies'; country?: Country }
   | { page: 'howItWorks' }
   | { page: 'privacy' }
   | { page: 'site'; domain: string }
@@ -15,6 +19,14 @@ const SITE = /^\/site\/([^/]+)\/?$/
 /** The page for a path; the site's routes are only the ones in `PATHS` */
 export function parseRoute(pathname: string): Route {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  for (const country of COUNTRIES) {
+    const prefix = countryPath(country, '')
+    if (path !== prefix && !path.startsWith(`${prefix}/`)) continue
+    const route = parseRoute(path.slice(prefix.length) || PATHS.home)
+    return route.page === 'home' || route.page === 'report' || route.page === 'companies'
+      ? { ...route, country }
+      : { page: 'notFound' }
+  }
   if (path === PATHS.home) return { page: 'home' }
   if (path === PATHS.search) return { page: 'search' }
   if (path === PATHS.report) return { page: 'report' }

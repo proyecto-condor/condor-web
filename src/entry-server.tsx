@@ -2,9 +2,10 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import Root from './Root'
 import { resolvePage, type PageData } from './resolvePage'
-import { parseRoute } from './routes'
+import { COUNTRY_PATHS, parseRoute } from './routes'
 import sites from './search/data/sites.json'
 import { hasSitePage, type SiteIndexEntry } from './search/rules/build-index'
+import { COUNTRIES, countryPath } from './shared/country'
 import { PATHS } from './shared/paths'
 
 const index = sites as unknown as SiteIndexEntry[]
@@ -18,6 +19,9 @@ export function pages(): { path: string; data: PageData }[] {
     { path: PATHS.companies, data: {} },
     { path: PATHS.howItWorks, data: {} },
     { path: PATHS.privacy, data: {} },
+    ...COUNTRIES.flatMap((country) =>
+      COUNTRY_PATHS.map((path) => ({ path: countryPath(country, path), data: {} })),
+    ),
     ...index.filter(hasSitePage).map((site) => ({ path: PATHS.site(site.domain), data: { site } })),
     { path: '/404', data: {} },
   ]

@@ -11,6 +11,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     locale: 'es-CO',
+    // the site shows each visitor their country: without this, the tests would follow the machine's time zone
+    timezoneId: 'America/Bogota',
     trace: 'retain-on-failure',
   },
   projects: [{ name: 'mobile', use: { ...devices['Pixel 5'] } }],

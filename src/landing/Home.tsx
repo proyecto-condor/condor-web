@@ -5,6 +5,8 @@ import { LINKS } from '@/shared/paths'
 import BlockScene from '@/shared/BlockScene'
 import IconHeadline from '@/shared/IconHeadline'
 import Stat from './Stat'
+import { SCENES } from '@/shared/data/brands'
+import { useCountry } from '@/shared/country'
 import { SITE_STATS } from '@/shared/siteStats'
 
 const PhoneGlyph = () => (
@@ -63,6 +65,7 @@ const ComputerGlyph = () => (
  */
 export default function Home() {
   const t = es.home
+  const scenes = SCENES[useCountry()]
   const rise = (ms: number) => ({ animationDelay: `${ms}ms` })
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
@@ -107,7 +110,7 @@ export default function Home() {
             className="absolute top-[9%] right-[62%] w-[88%] animate-drift opacity-60 blur-[3px] motion-reduce:animate-none max-sm:hidden"
           >
             <div className="-rotate-6">
-              <BlockScene sms="nequi" />
+              <BlockScene sms={scenes.left} />
             </div>
           </div>
           <div
@@ -115,11 +118,11 @@ export default function Home() {
             className="absolute top-[9%] left-[62%] w-[88%] animate-drift opacity-60 blur-[3px] [animation-delay:-3.5s] motion-reduce:animate-none max-sm:hidden"
           >
             <div className="rotate-6">
-              <BlockScene sms="bancolombia" />
+              <BlockScene sms={scenes.right} />
             </div>
           </div>
           <div className="relative">
-            <BlockScene sms="emcali" live />
+            <BlockScene sms={scenes.live} live />
           </div>
         </figure>
       </main>
