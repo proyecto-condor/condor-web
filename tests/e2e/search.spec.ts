@@ -80,5 +80,7 @@ for (const [name, text] of [
 
 test('the result never links to the reported site (WS-5)', async ({ page }) => {
   await search(page, 'pagos-emcali.st')
-  await expect(page.locator('a[href*="pagos-emcali"]')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: es.searchPage.seeSite })).toBeVisible()
+  // the site's own record page is the one link allowed to carry the domain
+  await expect(page.locator('a[href*="pagos-emcali"]:not([href^="/site/"])')).toHaveCount(0)
 })
