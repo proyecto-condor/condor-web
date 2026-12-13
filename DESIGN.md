@@ -42,7 +42,9 @@ Label          value                           (Prop rows)
 - **Properties** (`ds/Props`): gray label `text-[14px] text-tertiary` (`w-[136px]` from `sm`), value `text-[15px]` ink, hairline between rows.
 - **Dates in words** ("22 de noviembre de 2026"), never `dd/mm/yyyy`. Numbers `tabular-nums`, formatted with `Intl` (`es-CO`).
 
-**`/companies`, `/how-it-works` and `/privacy`** speak in the home's voice, since they present Cóndor (`shared/IconHero`: the icon headline and its line). `/companies` adds one `SoftPill` per thing a company can open (equal choices), and the two real counts in big figures.
+**`/companies`** speaks in the home's voice, since it is the other page that presents Cóndor: the icon headline, one `SoftPill` per thing a company can open (equal choices), and the two real counts in big figures.
+
+**`/how-it-works` and `/privacy`** take the home's display serif for their headline (`PageHero serif`), without icons: no brand belongs in those sentences.
 
 ## Malicious addresses
 

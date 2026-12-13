@@ -185,8 +185,7 @@ export const es = {
       description:
         'Cómo Cóndor detiene sitios falsos en tu celular o computador, sin ver lo que navegas.',
     },
-    title: 'Cómo funciona',
-    lines: ['Cómo {}', '{} funciona.'],
+    title: ['Cómo funciona.'],
     line: 'La app está en construcción.',
     steps: [
       { label: 'La lista', text: 'Sitios falsos, con su fuente pública.' },
@@ -201,8 +200,7 @@ export const es = {
       title: 'Privacidad · Proyecto Cóndor',
       description: 'Qué sale de tu equipo cuando usas Cóndor y qué no, en palabras simples.',
     },
-    title: 'Tu privacidad',
-    lines: ['Tu {}', '{} privacidad.'],
+    title: ['Privacidad.'],
     line: 'La app está en construcción.',
     rows: [
       { label: 'Lo que navegas', text: 'No sale de tu equipo.' },

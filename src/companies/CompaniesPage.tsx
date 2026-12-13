@@ -1,6 +1,6 @@
 import SoftPill from '@/ds/SoftPill'
 import { es } from '@/i18n/es'
-import IconHero from '@/shared/IconHero'
+import IconHeadline from '@/shared/IconHeadline'
 import { LINKS } from '@/shared/paths'
 import { SITE_STATS } from '@/shared/siteStats'
 import type { ReactNode } from 'react'
@@ -27,7 +27,16 @@ export default function CompaniesPage() {
   const opening = 'animate-text-in motion-reduce:animate-none'
   return (
     <>
-      <IconHero lines={t.lines} label={t.title} line={t.line}>
+      <header className="flex flex-col items-center px-5 pt-[clamp(2.5rem,7vh,4.5rem)] text-center">
+        <div style={rise(60)} className={opening}>
+          <IconHeadline lines={t.lines} label={t.title} />
+        </div>
+        <p
+          style={rise(240)}
+          className={`mt-5 max-w-[34rem] text-[clamp(1.0625rem,1.6vw,1.375rem)] leading-[1.4] tracking-[-0.015em] text-balance text-ink-soft ${opening}`}
+        >
+          {t.line}
+        </p>
         <div style={rise(380)} className={`mt-9 flex flex-wrap justify-center gap-3 ${opening}`}>
           <SoftPill
             href={LINKS.blocklist}
@@ -60,7 +69,7 @@ export default function CompaniesPage() {
             {t.brand}
           </SoftPill>
         </div>
-      </IconHero>
+      </header>
 
       <section
         style={rise(520)}

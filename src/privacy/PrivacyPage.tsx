@@ -1,13 +1,13 @@
+import { PageHero } from '@/ds/Headline'
 import { Prop, PropList } from '@/ds/Props'
 import { es } from '@/i18n/es'
-import IconHero from '@/shared/IconHero'
 
 /** `/privacy` (WC-3): what leaves the device and what doesn't */
 export default function PrivacyPage() {
   const t = es.privacyPage
   return (
     <>
-      <IconHero lines={t.lines} label={t.title} line={t.line} />
+      <PageHero title={t.title} line={t.line} compact serif />
       <section
         style={{ animationDelay: '560ms' }}
         className="mx-auto mt-14 w-full max-w-[760px] animate-text-in px-5 motion-reduce:animate-none"
