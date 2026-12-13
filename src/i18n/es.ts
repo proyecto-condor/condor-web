@@ -59,6 +59,21 @@ export const es = {
           message: 'Tiene un préstamo preaprobado. Acceda aquí:',
           link: 'accesodigital-bancolombia[.]replit[.]app',
         },
+        pichincha: {
+          sender: 'Banco Pichincha',
+          message: 'Tienes un crédito preaprobado. Solicítalo aquí:',
+          link: 'creditosdelpichincha-ec[.]online',
+        },
+        produbanco: {
+          sender: 'Produbanco',
+          message: 'Tu banca en línea será bloqueada. Actualiza tus datos en:',
+          link: 'produbancodigitalv2[.]pages[.]dev',
+        },
+        internacional: {
+          sender: 'Internacional',
+          message: 'Detectamos un ingreso inusual. Verifica tu cuenta en:',
+          link: 'cayveotesi[.]com',
+        },
       },
     },
   },
@@ -163,8 +178,7 @@ export const es = {
     cta: 'Reportar en la base abierta',
     privacy: 'No pongas datos personales: ni tuyos ni de nadie.',
     scammed: '¿Ya entregaste datos? Llama a tu banco y denuncia.',
-    complaintColombia: 'Denunciar en Colombia',
-    complaintEcuador: 'Denunciar en Ecuador',
+    complaint: { CO: 'Denunciar en Colombia', EC: 'Denunciar en Ecuador' },
   },
 
   companiesPage: {

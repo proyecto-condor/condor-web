@@ -13,13 +13,21 @@ test('a link sent from the search arrives defanged and never as a link', async (
   )
 })
 
-// WR-4: who already handed over data finds where to file a complaint in either country
-test('the report page links to the complaint office of each country', async ({ page }) => {
-  await page.goto('/report/')
-  for (const country of ['complaintColombia', 'complaintEcuador'] as const) {
-    await expect(page.getByRole('link', { name: es.reportPage[country] })).toHaveAttribute(
-      'href',
-      LINKS[country],
-    )
-  }
-})
+// WR-4: who already handed over data finds where to file a complaint, in their own country only
+for (const [timezoneId, own, other] of [
+  ['America/Bogota', 'CO', 'EC'],
+  ['America/Guayaquil', 'EC', 'CO'],
+] as const) {
+  test.describe(timezoneId, () => {
+    test.use({ timezoneId })
+
+    test(`the report page links to the complaint office of ${own} only`, async ({ page }) => {
+      await page.goto('/report/')
+      await expect(page.getByRole('link', { name: es.reportPage.complaint[own] })).toHaveAttribute(
+        'href',
+        LINKS.complaint[own],
+      )
+      await expect(page.getByRole('link', { name: es.reportPage.complaint[other] })).toHaveCount(0)
+    })
+  })
+}

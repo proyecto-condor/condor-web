@@ -4,6 +4,7 @@ import { PageHero } from '@/ds/Headline'
 import { InkPill } from '@/ds/Pill'
 import { Prop, PropList } from '@/ds/Props'
 import SoftPill from '@/ds/SoftPill'
+import { useCountry } from '@/shared/country'
 import { defang } from '@/shared/defang'
 import { LINKS, QUERY } from '@/shared/paths'
 import { useQueryParam } from '@/shared/useQueryParam'
@@ -15,6 +16,7 @@ import { useQueryParam } from '@/shared/useQueryParam'
  */
 export default function ReportPage() {
   const t = es.reportPage
+  const country = useCountry()
   const raw = useQueryParam(QUERY.report)?.trim()
   const link = raw ? defang(raw) : null
   return (
@@ -41,10 +43,7 @@ export default function ReportPage() {
       )}
       <section className="mx-auto mt-16 flex flex-col items-center gap-4 px-5 text-center">
         <p className="text-[17px] leading-[1.45] text-ink-soft">{t.scammed}</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <SoftPill href={LINKS.complaintColombia}>{t.complaintColombia}</SoftPill>
-          <SoftPill href={LINKS.complaintEcuador}>{t.complaintEcuador}</SoftPill>
-        </div>
+        <SoftPill href={LINKS.complaint[country]}>{t.complaint[country]}</SoftPill>
       </section>
     </>
   )

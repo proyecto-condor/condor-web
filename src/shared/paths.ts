@@ -9,7 +9,7 @@ export const PATHS = {
 } as const
 
 /** Query parameters a page reads */
-export const QUERY = { search: 'q', report: 'link' } as const
+export const QUERY = { search: 'q', report: 'link', country: 'country' } as const
 
 const GITHUB = 'https://github.com/proyecto-condor'
 
@@ -22,8 +22,7 @@ export const LINKS = {
   code: GITHUB,
   security: `${GITHUB}/condor-web/blob/main/SECURITY.md`,
   // where a person who already handed over data files a complaint, per country (WR-4)
-  complaintColombia: 'https://caivirtual.policia.gov.co',
-  complaintEcuador: 'https://www.fiscalia.gob.ec',
+  complaint: { CO: 'https://caivirtual.policia.gov.co', EC: 'https://www.fiscalia.gob.ec' },
   appsReleases: `${GITHUB}/condor-apps/releases`,
   desktopReleases: `${GITHUB}/condor-desktop/releases`,
 } as const
