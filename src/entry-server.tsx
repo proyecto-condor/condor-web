@@ -19,6 +19,7 @@ export function pages(): { path: string; data: PageData }[] {
     { path: PATHS.companies, data: {} },
     { path: PATHS.howItWorks, data: {} },
     { path: PATHS.privacy, data: {} },
+    { path: PATHS.learn, data: {} },
     ...COUNTRIES.flatMap((country) =>
       COUNTRY_PATHS.map((path) => ({ path: countryPath(country, path), data: {} })),
     ),

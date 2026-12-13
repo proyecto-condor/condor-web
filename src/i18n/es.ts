@@ -196,6 +196,80 @@ export const es = {
     alerts: 'Alertas por correo o webhook: próximamente.',
   },
 
+  learnPage: {
+    meta: {
+      title: 'Cómo reconocer un fraude · Proyecto Cóndor',
+      description:
+        'Cinco guías cortas para reconocer mensajes, cobros, bonos, apps y llamadas falsas, con casos reales.',
+    },
+    title: ['Aprende a reconocerlo.'],
+    line: 'Cinco engaños, con casos reales.',
+    labels: {
+      arrives: 'Cómo llega',
+      sign: 'La señal',
+      action: 'Qué hacer',
+      case: 'Caso real',
+      caseIn: { CO: 'En Colombia', EC: 'En Ecuador' },
+      source: 'Fuente',
+    },
+    guides: [
+      {
+        id: 'message',
+        title: 'Mensaje falso',
+        arrives: 'Un SMS o WhatsApp con prisa: una deuda, un premio o puntos por vencer.',
+        sign: 'Pide tocar un enlace que no es el de la entidad.',
+        action: 'No lo abras. Entra por la app o escribe tú la dirección.',
+        cases: {
+          CO: 'SMS de «mora fiscal» que amenaza con sanciones y trae un enlace.',
+          EC: 'WhatsApp con puntos por vencer, canjeables por un celular.',
+        },
+      },
+      {
+        id: 'payment',
+        title: 'Enlace de pago falso',
+        arrives: 'Un cobro pendiente: un paquete, una multa o una factura.',
+        sign: 'La dirección se parece a la oficial, pero no es.',
+        action: 'Consulta el cobro en la página o app oficial antes de pagar.',
+        cases: {
+          CO: 'SMS que pide pagar un impuesto para recibir un paquete.',
+          EC: 'Correo con multas pendientes y un botón para pagar ya.',
+        },
+      },
+      {
+        id: 'subsidy',
+        title: 'Bono falso',
+        arrives: 'Una ayuda del Estado en redes o en una cadena de WhatsApp.',
+        sign: 'Pide tus datos o un pago para entregarte el dinero.',
+        action: 'Confírmalo solo en los canales oficiales de la entidad.',
+        cases: {
+          CO: 'Un «bono mujer» de $850.000 en una cadena de WhatsApp.',
+          EC: 'Página que promete un bono de USD 750 por el Día de la Madre.',
+        },
+      },
+      {
+        id: 'app',
+        title: 'App o archivo falso',
+        arrives: 'Te piden instalar una app o abrir un archivo.',
+        sign: 'No viene de la tienda oficial.',
+        action: 'No lo instales. Busca la app en la tienda oficial.',
+        cases: {
+          CO: 'Correo con un falso aviso de embargo que instala un programa dañino.',
+          EC: 'Página que pide descargar «SRI Móvil.apk» y entregar tus claves.',
+        },
+      },
+      {
+        id: 'call',
+        title: 'Llamada falsa',
+        arrives: 'Alguien se presenta como funcionario y ofrece ayudarte.',
+        sign: 'Te pide instalar algo o dictar un código.',
+        action: 'Cuelga y llama tú al número oficial.',
+        cases: {
+          EC: 'Falsos funcionarios ofrecen instalar la «cédula digital» y dejan una app dañina.',
+        },
+      },
+    ],
+  },
+
   howItWorksPage: {
     meta: {
       title: 'Cómo funciona · Proyecto Cóndor',
@@ -243,6 +317,7 @@ export const es = {
     project: 'Proyecto',
     openData: 'Base abierta',
     howItWorks: 'Cómo funciona',
+    learn: 'Aprende',
     privacyLink: 'Privacidad',
     code: 'Código',
     security: 'Seguridad',

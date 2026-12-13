@@ -33,6 +33,7 @@ export default function Footer() {
       t.project,
       [
         [PATHS.howItWorks, t.howItWorks],
+        [to(PATHS.learn), t.learn],
         [PATHS.privacy, t.privacyLink],
         [LINKS.code, t.code],
         [LINKS.security, t.security],

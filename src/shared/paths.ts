@@ -6,6 +6,7 @@ export const PATHS = {
   companies: '/companies',
   howItWorks: '/how-it-works',
   privacy: '/privacy',
+  learn: '/learn',
   // trailing slash: a domain has dots, and without it static hosts read the last label as a file extension
   site: (domain: string) => `/site/${domain}/`,
 } as const

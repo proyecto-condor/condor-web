@@ -15,7 +15,7 @@ Summary of each feature and its rules. Visitor-facing text is Spanish (`src/i18n
 | `/companies`         | Open data and alerts for brands and providers                | `subscriptions` | no alerts yet (WE-2)     |
 | `/data`              | Open data                                                    | `open-data`     | planned                  |
 | `/how-it-works`      | How Cóndor protects, no jargon                               | content         | implemented              |
-| `/learn`             | Guides: how to spot a scam                                   | content         | planned                  |
+| `/learn`             | Guides: how to spot a scam                                   | content         | implemented              |
 | `/privacy`           | What data leaves the device (almost none) and why            | content         | implemented              |
 
 Page components hold no business logic: a business `if` belongs in the feature's `rules/`.
