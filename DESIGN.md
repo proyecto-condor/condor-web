@@ -44,7 +44,7 @@ Label          value                           (Prop rows)
 
 **`/companies`** speaks in the home's voice, since it is the other page that presents Cóndor: the icon headline, one `SoftPill` per thing a company can open (equal choices), and the two real counts in big figures.
 
-**`/learn`** is one page: a serif headline, then each guide as a title over its `PropList` (how it arrives, the sign, what to do, a real case with its source). The case is of the visitor's country when the data has one.
+**`/learn`** is one page: a serif headline, then each guide as a site page opens: the kind as dot + word, the address of a real case as the title, what happened, what to do and the source. Cases are only of the visitor's country; a guide without one there says the sign instead.
 
 **`/how-it-works` and `/privacy`** take the home's display serif for their headline (`PageHero serif`), without icons: no brand belongs in those sentences.
 
