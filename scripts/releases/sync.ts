@@ -14,7 +14,13 @@ const installers = (
           const response = await fetch(
             `https://api.github.com/repos/${repository}/releases?per_page=100&page=${page}`,
             {
-              headers: { Accept: 'application/vnd.github+json' },
+              headers: {
+                Accept: 'application/vnd.github+json',
+                // CI sets it so shared runners don't hit the anonymous rate limit
+                ...(process.env.GITHUB_TOKEN && {
+                  Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+                }),
+              },
               signal: AbortSignal.timeout(15000),
             },
           )

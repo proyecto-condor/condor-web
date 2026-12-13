@@ -1,5 +1,6 @@
 import { PageHero } from '@/ds/Headline'
 import { InkPill } from '@/ds/Pill'
+import { Prop, PropList } from '@/ds/Props'
 import { es } from '@/i18n/es'
 import { installers } from '@/shared/downloads/catalog'
 
@@ -28,32 +29,25 @@ export default function DownloadsPage() {
               {available.map((installer) => (
                 <div key={installer.url} className="mt-6">
                   <h3 className="break-all text-lg font-medium">{installer.name}</h3>
-                  <dl className="my-5 divide-y divide-black/[.06]">
-                    {[
-                      [t.version, installer.version],
-                      [
-                        t.date,
-                        new Intl.DateTimeFormat('es-CO', {
-                          dateStyle: 'long',
-                          timeZone: 'UTC',
-                        }).format(new Date(installer.publishedAt)),
-                      ],
-                      [
-                        t.size,
-                        t.megabytes(
-                          new Intl.NumberFormat('es-CO', { maximumFractionDigits: 1 }).format(
-                            installer.size / 1_000_000,
-                          ),
+                  <PropList className="my-5">
+                    <Prop label={t.version}>{installer.version}</Prop>
+                    <Prop label={t.date}>
+                      {new Intl.DateTimeFormat('es-CO', {
+                        dateStyle: 'long',
+                        timeZone: 'UTC',
+                      }).format(new Date(installer.publishedAt))}
+                    </Prop>
+                    <Prop label={t.size}>
+                      {t.megabytes(
+                        new Intl.NumberFormat('es-CO', { maximumFractionDigits: 1 }).format(
+                          installer.size / 1_000_000,
                         ),
-                      ],
-                      [t.hash, installer.sha256],
-                    ].map(([label, value]) => (
-                      <div key={label} className="py-3 sm:flex sm:gap-4">
-                        <dt className="text-sm text-ink-soft sm:w-32 sm:shrink-0">{label}</dt>
-                        <dd className="min-w-0 break-all text-[15px]">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                      )}
+                    </Prop>
+                    <Prop label={t.hash}>
+                      <span className="font-mono break-all">{installer.sha256}</span>
+                    </Prop>
+                  </PropList>
                   <InkPill href={installer.url}>{t.downloadFor[platform]}</InkPill>
                 </div>
               ))}

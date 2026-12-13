@@ -25,7 +25,7 @@ test('the links of a country address stay in that country', async ({ page }) => 
 test('country pages keep the shared downloads entry', async ({ page }) => {
   for (const country of ['co', 'ec']) {
     await page.goto(`/${country}/`)
-    await page.locator('main a[href="/downloads/"]').click()
+    await page.getByRole('link', { name: es.home.phone }).click()
     await expect(page).toHaveURL(/\/downloads\/$/)
     await expect(page.getByRole('heading', { name: es.downloads.title, exact: true })).toBeVisible()
     await page.goto(`/${country}/report/`)

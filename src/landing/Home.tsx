@@ -1,5 +1,5 @@
 import { es } from '@/i18n/es'
-import DownloadAction from './DownloadAction'
+import DevicePills from './DevicePills'
 import Nav from '@/shared/Nav'
 import BlockScene from '@/shared/BlockScene'
 import IconHeadline from '@/shared/IconHeadline'
@@ -50,7 +50,7 @@ export default function Home() {
           style={rise(260)}
           className="mt-[clamp(1.25rem,4vh,2.25rem)] flex animate-text-in flex-wrap items-center justify-center gap-3 motion-reduce:animate-none"
         >
-          <DownloadAction />
+          <DevicePills />
         </div>
 
         <Stat

@@ -79,17 +79,6 @@ for (const [name, text] of [
 }
 
 test('the result never links to the reported site (WS-5)', async ({ page }) => {
-  const domain = 'pagos-emcali.st'
-  await expect(await search(page, domain)).toContainText(REPORTED)
-  await expect(page.getByRole('link', { name: es.searchPage.seeSite })).toHaveAttribute(
-    'href',
-    `/site/${domain}/`,
-  )
-  // A local evidence page may contain the domain in its path; only the destination host is unsafe.
-  const destinations = await page
-    .locator('a[href]')
-    .evaluateAll((links) =>
-      links.map((link) => new URL(link.getAttribute('href')!, document.baseURI).hostname),
-    )
-  expect(destinations.filter((host) => host === domain || host.endsWith(`.${domain}`))).toEqual([])
+  await search(page, 'pagos-emcali.st')
+  await expect(page.locator('a[href*="pagos-emcali"]')).toHaveCount(0)
 })

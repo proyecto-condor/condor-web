@@ -21,17 +21,28 @@ test('the home transfers less than 100 KB (§4)', async ({ page }) => {
 test.describe('from an Android phone', () => {
   test.use({ userAgent: devices['Pixel 5'].userAgent })
 
-  test('WD-1: the first screen offers the Android installer or truthful availability', async ({
+  test('WD-1: the phone pill opens the Android installer, or the downloads page while there is none', async ({
     page,
   }) => {
     await page.goto('/')
-    if (!primaryInstaller(installers, 'android')) {
-      await expect(page.getByRole('link', { name: es.downloads.seeDownloads })).toBeInViewport()
-      await expect(page.locator('a[href$=".apk"]')).toHaveCount(0)
-      return
+    await expect(page.getByRole('link', { name: es.home.phone })).toHaveAttribute(
+      'href',
+      primaryInstaller(installers, 'android')?.url ?? '/downloads/',
+    )
+    await expect(page.getByRole('link', { name: es.home.computer })).toHaveAttribute(
+      'href',
+      '/downloads/',
+    )
+  })
+})
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('both device pills open the downloads page', async ({ page }) => {
+    await page.goto('/')
+    for (const name of [es.home.phone, es.home.computer]) {
+      await expect(page.getByRole('link', { name })).toHaveAttribute('href', '/downloads/')
     }
-    const links = page.locator('a[href$=".apk"], a[href^="https://play.google.com/"]')
-    await expect(links).toHaveCount(1)
-    await expect(links).toBeInViewport()
   })
 })
