@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useCountry } from './country'
 import { APPS } from './data/apps'
 
 /** How many icons a text asks for (its `{}`) */
@@ -9,7 +10,8 @@ const slotsIn = (lines: readonly string[]) => lines.join('').split('{}').length 
  * after the previous one (`delay`).
  */
 function AppSlot({ tick, slot, slots }: { tick: number; slot: number; slots: number }) {
-  const app = APPS[(tick * slots + slot) % APPS.length]!
+  const apps = APPS[useCountry()]
+  const app = apps[(tick * slots + slot) % apps.length]!
   return (
     <span className="relative mx-[0.16em] inline-block h-[0.8em] w-[0.8em] align-[-0.06em]">
       <img
@@ -25,7 +27,7 @@ function AppSlot({ tick, slot, slots }: { tick: number; slot: number; slots: num
 
 /**
  * A headline in the display serif with the official app icons of impersonated brands set between the words (its
- * `{}`, fewer than `APPS.length` so the ones on screen differ), cycling (Mobbin-like). Starts on the same icons
+ * `{}`, fewer than each country's `APPS` so the ones on screen differ), of the visitor's country, cycling (Mobbin-like). Starts on the same icons
  * prerendered and hydrated; the cycle begins after. Screen readers read `label`, the plain sentence.
  */
 export default function IconHeadline({

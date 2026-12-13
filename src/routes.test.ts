@@ -8,6 +8,20 @@ describe('parseRoute', () => {
     expect(parseRoute('/search/')).toEqual({ page: 'search' })
     expect(parseRoute('/report')).toEqual({ page: 'report' })
     expect(parseRoute('/companies')).toEqual({ page: 'companies' })
+    expect(parseRoute('/how-it-works')).toEqual({ page: 'howItWorks' })
+    expect(parseRoute('/privacy/')).toEqual({ page: 'privacy' })
+  })
+
+  it('reads the country of a country address', () => {
+    expect(parseRoute('/ec/')).toEqual({ page: 'home', country: 'EC' })
+    expect(parseRoute('/co')).toEqual({ page: 'home', country: 'CO' })
+    expect(parseRoute('/ec/report/')).toEqual({ page: 'report', country: 'EC' })
+    expect(parseRoute('/co/companies')).toEqual({ page: 'companies', country: 'CO' })
+  })
+
+  it('has no country address for the pages that are the same everywhere', () => {
+    expect(parseRoute('/ec/search')).toEqual({ page: 'notFound' })
+    expect(parseRoute('/ecuador')).toEqual({ page: 'notFound' })
   })
 
   it('reads the domain of a site page in lowercase', () => {

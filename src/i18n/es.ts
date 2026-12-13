@@ -59,6 +59,21 @@ export const es = {
           message: 'Tiene un préstamo preaprobado. Acceda aquí:',
           link: 'accesodigital-bancolombia[.]replit[.]app',
         },
+        pichincha: {
+          sender: 'Banco Pichincha',
+          message: 'Tienes un crédito preaprobado. Solicítalo aquí:',
+          link: 'creditosdelpichincha-ec[.]online',
+        },
+        produbanco: {
+          sender: 'Produbanco',
+          message: 'Tu banca en línea será bloqueada. Actualiza tus datos en:',
+          link: 'produbancodigitalv2[.]pages[.]dev',
+        },
+        internacional: {
+          sender: 'Internacional',
+          message: 'Detectamos un ingreso inusual. Verifica tu cuenta en:',
+          link: 'cayveotesi[.]com',
+        },
       },
     },
   },
@@ -162,6 +177,8 @@ export const es = {
     site: 'Sitio a reportar',
     cta: 'Reportar en la base abierta',
     privacy: 'No pongas datos personales: ni tuyos ni de nadie.',
+    scammed: '¿Ya entregaste datos? Llama a tu banco y denuncia.',
+    complaint: { CO: 'Denunciar en Colombia', EC: 'Denunciar en Ecuador' },
   },
 
   companiesPage: {
@@ -179,6 +196,95 @@ export const es = {
     alerts: 'Alertas por correo o webhook: próximamente.',
   },
 
+  learnPage: {
+    meta: {
+      title: 'Cómo reconocer un fraude · Proyecto Cóndor',
+      description:
+        'Cinco guías cortas para reconocer mensajes, cobros, bonos, apps y llamadas falsas, con casos reales.',
+    },
+    title: ['Aprende a reconocerlo.'],
+    line: 'Cinco engaños, con casos reales.',
+    source: 'Fuente',
+    guides: [
+      {
+        id: 'message',
+        title: 'Mensaje falso',
+        action: 'No abras el enlace: entra por la app.',
+        cases: {
+          CO: 'SMS de «mora fiscal» que amenaza con sanciones y trae un enlace.',
+          EC: 'WhatsApp con puntos por vencer, canjeables por un celular.',
+        },
+      },
+      {
+        id: 'payment',
+        title: 'Enlace de pago falso',
+        action: 'Revisa el cobro en la app oficial antes de pagar.',
+        cases: {
+          CO: 'SMS que pide pagar un impuesto para recibir un paquete.',
+          EC: 'Correo con multas pendientes y un botón para pagar ya.',
+        },
+      },
+      {
+        id: 'subsidy',
+        title: 'Bono falso',
+        action: 'Confírmalo en los canales oficiales.',
+        cases: {
+          CO: 'Un «bono mujer» de $850.000 en una cadena de WhatsApp.',
+          EC: 'Página que promete un bono de USD 750 por el Día de la Madre.',
+        },
+      },
+      {
+        id: 'app',
+        title: 'App o archivo falso',
+        action: 'Instala solo desde la tienda oficial.',
+        cases: {
+          CO: 'Correo con un falso aviso de embargo que instala un programa dañino.',
+          EC: 'Página que pide descargar «SRI Móvil.apk» y entregar tus claves.',
+        },
+      },
+      {
+        id: 'call',
+        title: 'Llamada falsa',
+        sign: 'Un falso funcionario te pide instalar algo o dictar un código.',
+        action: 'Cuelga y llama tú al número oficial.',
+        cases: {
+          EC: 'Falsos funcionarios ofrecen instalar la «cédula digital» y dejan una app dañina.',
+        },
+      },
+    ],
+  },
+
+  howItWorksPage: {
+    meta: {
+      title: 'Cómo funciona · Proyecto Cóndor',
+      description:
+        'Cómo Cóndor detiene sitios falsos en tu celular o computador, sin ver lo que navegas.',
+    },
+    title: ['Cómo funciona.'],
+    line: 'La app está en construcción.',
+    steps: [
+      { label: 'La lista', text: 'Sitios falsos, con su fuente pública.' },
+      { label: 'En tu equipo', text: 'Se actualiza sola.' },
+      { label: 'Al abrir', text: 'El enlace se compara ahí mismo.' },
+    ],
+    correct: 'Pedir corrección',
+  },
+
+  privacyPage: {
+    meta: {
+      title: 'Privacidad · Proyecto Cóndor',
+      description: 'Qué sale de tu equipo cuando usas Cóndor y qué no, en palabras simples.',
+    },
+    title: ['Privacidad.'],
+    line: 'La app está en construcción.',
+    rows: [
+      { label: 'Lo que navegas', text: 'No sale de tu equipo.' },
+      { label: 'Al bloquear', text: 'Sale un código del sitio y la hora.' },
+      { label: 'Dirección IP', text: 'Indica el país y se descarta.' },
+      { label: 'Tus datos', text: 'Sin cuenta, nombre ni correo.' },
+    ],
+  },
+
   notFound: {
     meta: {
       title: 'Página no encontrada · Proyecto Cóndor',
@@ -194,6 +300,9 @@ export const es = {
     data: 'Datos',
     project: 'Proyecto',
     openData: 'Base abierta',
+    howItWorks: 'Cómo funciona',
+    learn: 'Aprende',
+    privacyLink: 'Privacidad',
     code: 'Código',
     security: 'Seguridad',
     privacy: 'No guardamos tu historial de navegación.',

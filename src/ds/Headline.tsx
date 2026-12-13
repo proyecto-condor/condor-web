@@ -29,18 +29,23 @@ export function PageHero({
   title,
   line,
   compact = false,
+  serif = false,
   children,
 }: {
   title: readonly string[]
   line: string
   compact?: boolean
+  /** The home's display serif, for pages that present Cóndor */
+  serif?: boolean
   children?: ReactNode
 }) {
   return (
     <header
       className={`flex flex-col items-center px-5 text-center ${compact ? 'pt-[clamp(2.5rem,7vh,4.5rem)]' : 'pt-[clamp(4.5rem,13vh,9rem)]'}`}
     >
-      <h1 className="text-[clamp(2.25rem,min(6vw,8vh),4.5rem)] leading-[1] font-semibold tracking-[-0.045em] text-balance text-ink">
+      <h1
+        className={`text-balance text-ink ${serif ? 'font-display text-[clamp(2.6rem,min(7.6vw,8.4vh),5.6rem)] leading-[1.04] tracking-[-0.035em]' : 'text-[clamp(2.25rem,min(6vw,8vh),4.5rem)] leading-[1] font-semibold tracking-[-0.045em]'}`}
+      >
         <Lines lines={title} words />
       </h1>
       <p

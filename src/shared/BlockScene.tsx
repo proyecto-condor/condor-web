@@ -21,7 +21,13 @@ export default function BlockScene({ sms, live = false }: { sms: Sms; live?: boo
 
         <header className="flex flex-col items-center border-b border-black/[.06] bg-key pt-11 pb-3">
           <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-white shadow-[0_0_0_1px_rgba(0,0,0,.06)]">
-            <img src={brand.logo} alt="" className="h-[72%] w-[72%] object-contain" />
+            <img
+              src={brand.logo}
+              alt=""
+              className={
+                brand.bleed ? 'h-full w-full object-cover' : 'h-[72%] w-[72%] object-contain'
+              }
+            />
           </span>
           <span className="mt-1.5 text-[12px] font-medium text-ink">{m.sender}</span>
         </header>

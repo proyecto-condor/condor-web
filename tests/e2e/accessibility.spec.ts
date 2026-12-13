@@ -23,6 +23,8 @@ const pages: [string, (page: Page) => Promise<void>][] = [
     (page) => page.goto('/site/bonomujergov.co/').then(() => undefined),
   ],
   ['report', (page) => page.goto('/report/').then(() => undefined)],
+  ['how it works', (page) => page.goto('/how-it-works/').then(() => undefined)],
+  ['privacy', (page) => page.goto('/privacy/').then(() => undefined)],
 ]
 
 const scan = (page: Page) => new AxeBuilder({ page }).withTags(WCAG_AA)
