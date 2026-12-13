@@ -162,6 +162,9 @@ export const es = {
     site: 'Sitio a reportar',
     cta: 'Reportar en la base abierta',
     privacy: 'No pongas datos personales: ni tuyos ni de nadie.',
+    scammed: '¿Ya entregaste datos? Llama a tu banco y denuncia.',
+    complaintColombia: 'Denunciar en Colombia',
+    complaintEcuador: 'Denunciar en Ecuador',
   },
 
   companiesPage: {

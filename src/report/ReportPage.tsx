@@ -3,6 +3,7 @@ import Defanged from '@/ds/Defanged'
 import { PageHero } from '@/ds/Headline'
 import { InkPill } from '@/ds/Pill'
 import { Prop, PropList } from '@/ds/Props'
+import SoftPill from '@/ds/SoftPill'
 import { defang } from '@/shared/defang'
 import { LINKS, QUERY } from '@/shared/paths'
 import { useQueryParam } from '@/shared/useQueryParam'
@@ -38,6 +39,13 @@ export default function ReportPage() {
           </PropList>
         </section>
       )}
+      <section className="mx-auto mt-16 flex flex-col items-center gap-4 px-5 text-center">
+        <p className="text-[17px] leading-[1.45] text-ink-soft">{t.scammed}</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <SoftPill href={LINKS.complaintColombia}>{t.complaintColombia}</SoftPill>
+          <SoftPill href={LINKS.complaintEcuador}>{t.complaintEcuador}</SoftPill>
+        </div>
+      </section>
     </>
   )
 }
