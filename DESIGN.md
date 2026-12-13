@@ -64,11 +64,11 @@ Tokens in `@theme` (`src/index.css`); never a hex value in a component except th
 | --------------------------------- | -------------------------------------------- |
 | Main text                         | `ink` `#1d1d1f`                              |
 | Secondary                         | `ink-soft` `#424245` · `secondary` `#6e6e73` |
-| Tertiary (labels, meta)           | `tertiary` `#86868b`                         |
+| Tertiary (labels, meta)           | `tertiary` `#707075`                         |
 | Muted (placeholder, glyphs)       | `muted` `#aeaeb2` · `faint` `#c7c7cc`        |
 | Controls                          | `control` · `control-hover` · `key`          |
 | Hairline                          | `black/[.06]`                                |
-| Interaction accent (links, focus) | `accent` `#0071e3`                           |
+| Interaction accent (links, focus) | `accent` `#0066cc`                           |
 
 **Colors with meaning** (the only ones besides gray):
 

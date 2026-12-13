@@ -37,9 +37,8 @@ for (const [name, open] of pages) {
   })
 
   test(`${name} meets WCAG 2.1 AA color contrast`, async ({ page }) => {
-    // Known since the React rebuild: several grays sit under 4.5:1. When #11 is fixed this test passes,
-    // Playwright reports it as an unexpected pass, and this line must go.
-    test.fail(true, 'https://github.com/proyecto-condor/condor-web/issues/11')
+    // Text still fading in reads as low contrast: measure the settled page
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await open(page)
     const { violations } = await scan(page).withRules(['color-contrast']).analyze()
     expect(violations).toEqual([])

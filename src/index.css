@@ -14,7 +14,7 @@
   --color-ink: #1d1d1f;
   --color-ink-soft: #424245;
   --color-secondary: #6e6e73;
-  --color-tertiary: #86868b;
+  --color-tertiary: #707075;
   --color-muted: #aeaeb2;
   --color-faint: #c7c7cc;
   --color-control: #f0f0f2;
@@ -22,10 +22,10 @@
   --color-key: #f5f5f7;
   --color-night: #404040;
   --color-night-text: #b0b0b5;
-  --color-night-dim: #8e8e93;
+  --color-night-dim: #adadb2;
 
   /* The one interaction accent */
-  --color-accent: #0071e3;
+  --color-accent: #0066cc;
 
   /* Colors with meaning: the only ones allowed besides gray */
   --color-danger: #ff3b30;
