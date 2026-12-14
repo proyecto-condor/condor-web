@@ -76,7 +76,8 @@ Vite + React 19 + TypeScript (strict, no `any`), Tailwind v4 with tokens in `@th
 ```
 src/main.tsx · entry-server.tsx   client hydration · prerender render
 src/routes.ts                     path → route
-src/resolvePage.tsx               composition root: route → page, meta, layout (the only file that knows every area)
+src/resolvePage.tsx               composition root: route → page, meta, layout (knows every area)
+src/lazyPages.ts                  every page but the home, one chunk each
 src/ds/                           design system from Talkia, no domain: imports nothing from the site
 src/shared/                       site chrome (Nav, Footer, layout), paths and links, page meta, defang, query hook
 src/landing/                      the home (one screen) and its data

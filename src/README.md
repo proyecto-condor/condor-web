@@ -1,6 +1,6 @@
 # `src/`
 
-The site. `main.tsx` hydrates a prerendered page; `entry-server.tsx` renders every page at build time; `routes.ts` maps a path to a route and `resolvePage.tsx` (the composition root, the only file that knows every area) maps a route to its page, meta and layout.
+The site. `main.tsx` hydrates a prerendered page; `entry-server.tsx` renders every page at build time; `routes.ts` maps a path to a route and `resolvePage.tsx` (the composition root, the file that knows every area) maps a route to its page, meta and layout. `lazyPages.ts` makes every page but the home its own chunk, to keep the home within its weight budget.
 
 | Folder                                | What                                                        | May import                |
 | ------------------------------------- | ----------------------------------------------------------- | ------------------------- |

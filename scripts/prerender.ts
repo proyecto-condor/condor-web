@@ -12,7 +12,7 @@ const SSR = resolve('dist-ssr')
 /** `src/entry-server.tsx`, as built */
 interface Server {
   pages(): { path: string; data: Record<string, unknown> }[]
-  render(path: string, data: Record<string, unknown>): { meta: PageMeta; html: string }
+  render(path: string, data: Record<string, unknown>): Promise<{ meta: PageMeta; html: string }>
 }
 
 const escapeHtml = (value: string) =>
@@ -44,7 +44,7 @@ async function main() {
 
   const pages = server.pages()
   for (const { path, data } of pages) {
-    const { meta, html } = server.render(path, data)
+    const { meta, html } = await server.render(path, data)
     const page = template
       .replace(/<title>.*<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
       .replace('<!--head-->', head(meta))
