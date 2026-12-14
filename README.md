@@ -46,13 +46,13 @@
 **In progress**
 
 - Home page weight and Lighthouse score are not yet within the spec's targets: [#11](https://github.com/proyecto-condor/condor-web/issues/11).
-- Open issues [#1](https://github.com/proyecto-condor/condor-web/issues/1), [#2](https://github.com/proyecto-condor/condor-web/issues/2), [#4](https://github.com/proyecto-condor/condor-web/issues/4), [#6](https://github.com/proyecto-condor/condor-web/issues/6), [#7](https://github.com/proyecto-condor/condor-web/issues/7) and [#8](https://github.com/proyecto-condor/condor-web/issues/8) predate the merged work and have not been closed or updated yet. Pull requests merged on 2026-12-13 delivered most of their scope. No pull request is open.
+- Issues [#1](https://github.com/proyecto-condor/condor-web/issues/1), [#4](https://github.com/proyecto-condor/condor-web/issues/4), [#7](https://github.com/proyecto-condor/condor-web/issues/7) and [#8](https://github.com/proyecto-condor/condor-web/issues/8) are closed: their scope is delivered. No pull request is open.
 
 **Not started / next**
 
 - Deployment: no host or domain is chosen ([spec §7](docs/specs/0001-web-first-scope.md), [#2](https://github.com/proyecto-condor/condor-web/issues/2)).
 - Appeal page (WA-1, WA-2) and the report form connected to the backend with captcha (WR-2, WR-3): [#5](https://github.com/proyecto-condor/condor-web/issues/5).
-- Alert subscriptions for brands (WE-2): [#6](https://github.com/proyecto-condor/condor-web/issues/6).
+- Alert subscriptions for brands (WE-2) and the per-brand feed: [#6](https://github.com/proyecto-condor/condor-web/issues/6).
 - Installation steps with real screenshots (WD-3), once there are installers.
 - Requirement-by-requirement status: [docs/features.md](docs/features.md#requirement-status-as-of-2026-12-13).
 
