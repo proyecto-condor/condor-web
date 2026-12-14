@@ -4,21 +4,33 @@ Summary of each feature and its rules. Visitor-facing text is Spanish (`src/i18n
 
 ## Routes
 
-| Route                | Page                                                         | Feature         | Status                   |
-| -------------------- | ------------------------------------------------------------ | --------------- | ------------------------ |
-| `/`                  | Home: what Cóndor is in 10 seconds, plus the download button | `downloads`     | base                     |
-| `/downloads`         | All installers, versions and hashes                          | `downloads`     | planned                  |
-| `/search` (`?q=`)    | Site search                                                  | `search`        | implemented              |
-| `/site/<domain>`     | Public, indexable page for a reported site                   | `search`        | implemented              |
-| `/report` (`?link=`) | Report a suspicious site                                     | `report`        | bridge to `condor-datos` |
-| `/appeal`            | Appeal a block                                               | `appeal`        | planned                  |
-| `/companies`         | Open data and alerts for brands and providers                | `subscriptions` | no alerts yet (WE-2)     |
-| `/data`              | Open data                                                    | `open-data`     | planned                  |
-| `/how-it-works`      | How Cóndor protects, no jargon                               | content         | implemented              |
-| `/learn`             | Guides: how to spot a scam                                   | content         | implemented              |
-| `/privacy`           | What data leaves the device (almost none) and why            | content         | implemented              |
+| Route                | Page                                                         | Feature         | Status                                             |
+| -------------------- | ------------------------------------------------------------ | --------------- | -------------------------------------------------- |
+| `/`                  | Home: what Cóndor is in 10 seconds, plus the download button | `downloads`     | implemented                                        |
+| `/downloads`         | All installers, versions and hashes                          | `downloads`     | implemented (no stable release yet: "coming soon") |
+| `/search` (`?q=`)    | Site search                                                  | `search`        | implemented                                        |
+| `/site/<domain>`     | Public, indexable page for a reported site                   | `search`        | implemented                                        |
+| `/report` (`?link=`) | Report a suspicious site                                     | `report`        | bridge to `condor-datos`                           |
+| `/appeal`            | Appeal a block                                               | `appeal`        | planned                                            |
+| `/companies`         | Open data and alerts for brands and providers                | `subscriptions` | no alerts yet (WE-2)                               |
+| `/data`              | Open data                                                    | `open-data`     | planned                                            |
+| `/how-it-works`      | How Cóndor protects, no jargon                               | content         | implemented                                        |
+| `/learn`             | Guides: how to spot a scam                                   | content         | implemented                                        |
+| `/privacy`           | What data leaves the device (almost none) and why            | content         | implemented                                        |
 
 Page components hold no business logic: a business `if` belongs in the feature's `rules/`.
+
+## Requirement status (as of 2026-12-13)
+
+| Area           | Done                                                       | Pending                                                                                                         |
+| -------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Downloads      | WD-1, WD-2, WD-4                                           | WD-3 (real installer screenshots, Play Store URL); no stable release exists                                     |
+| Search         | WS-1 to WS-5                                               | Live search through `condor-backend` (reserved)                                                                 |
+| Report         | WR-4; WR-1 as a bridge to the open data form               | WR-1 screenshot, WR-2, WR-3 (backend)                                                                           |
+| Appeal         |                                                            | WA-1, WA-2 (backend; no `/appeal` page)                                                                         |
+| Companies      | WE-1, WE-3 (open data links)                               | WE-2 (backend); per-brand feed not published by `condor-datos`                                                  |
+| Content        | WC-1, WC-2, WC-3                                           |                                                                                                                 |
+| Non-functional | AA contrast fixes, strict CSP and headers, e2e + axe in CI | Home page weight and Lighthouse score ([#11](https://github.com/proyecto-condor/condor-web/issues/11)); hosting |
 
 ## Appeal
 
@@ -29,10 +41,10 @@ For owners of legitimate sites blocked by mistake: they request a review and fol
 
 ## Downloads
 
-Detects the visitor's OS and offers the right installer: Play Store / signed APK, Windows MSI and, later, iOS, macOS and Linux. Shows version, date and SHA-256 hash of each file.
+Detects the visitor's OS and offers the right installer: signed APK and Windows MSI today; iOS, macOS and Linux show as coming soon. Shows version, date, size and SHA-256 hash of each file.
 
-- Planned rules: `detect-platform.ts` (which installer to suggest from the browser) and `releases.ts` (reads published versions from GitHub Releases of `condor-apps` and `condor-desktop`).
-- Talks to GitHub Releases (public read) at build time.
+- `src/shared/downloads/` holds the installer catalog (`installers.json`); `pnpm releases:sync` fills it from the public GitHub Releases of `condor-apps` and `condor-desktop` at build time ([`scripts/releases/`](../scripts/releases/README.md)). Neither repo has published a stable release, so the catalog is empty and every platform shows "coming soon".
+- The home's device pills are platform-aware (`src/landing/DevicePills.tsx`).
 
 ## Open data
 

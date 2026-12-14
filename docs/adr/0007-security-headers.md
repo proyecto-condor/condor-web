@@ -1,6 +1,6 @@
 # ADR 0007 · Security headers in one file
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-12
 
 ## Context

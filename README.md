@@ -13,13 +13,14 @@
 
 <p align="center">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-E4484A?style=flat-square">
-  <img alt="Status: in design" src="https://img.shields.io/badge/status-in%20design-2B2B2E?style=flat-square">
+  <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-2B2B2E?style=flat-square">
   <img alt="Colombia and Ecuador" src="https://img.shields.io/badge/starting%20in-Colombia%20%C2%B7%20Ecuador-F59792?style=flat-square">
   <img alt="Built with Rust" src="https://img.shields.io/badge/built%20with-Rust-18181A?style=flat-square&logo=rust">
   <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-2EA043?style=flat-square">
 </p>
 
 <p align="center">
+  <a href="#project-status">Status</a> ·
   <a href="#why">Why</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#ecosystem">Ecosystem</a> ·
@@ -29,8 +30,51 @@
 
 ---
 
-> [!NOTE]
-> **We are in the design stage.** The overall project has little code yet: we are writing the specification and organizing the work. It is the best time to join.
+## Project status
+
+**As of 2026-12-13, Cóndor is in early development: the open threat data is published, the site is built, and the apps, the backend and the desktop client are not usable yet. `condor-web` has all of its first-scope pages built from public data, but is not deployed and has no installer to offer.**
+
+**Works today (`condor-web`)**
+
+- Home, search, one page per reported site, report, companies, how-it-works, privacy and guides pages, prerendered to static HTML ([architecture](docs/architecture.md), [routes](src/resolvePage.tsx)).
+- Search accepts a domain, a link or pasted SMS text and answers from a snapshot of `condor-datos`: 368 sites and 71 brands ([`src/search/`](src/search/README.md), [`site-stats.json`](src/shared/data/site-stats.json)). A daily workflow refreshes it ([`refresh-sites.yml`](.github/workflows/refresh-sites.yml)).
+- No clickable link to a malicious site anywhere; reported addresses are shown defanged (WS-5, covered by e2e).
+- Downloads page and platform-aware device pills, fed from GitHub Releases at build time ([ADR 0003](docs/adr/0003-installers-from-github-releases.md)). Neither `condor-apps` nor `condor-desktop` has a release yet, so every platform shows "coming soon".
+- Report page, per country (Colombia, Ecuador): it sends the report to the open data's issue form and tells people what to do if they already gave away data.
+- Strict CSP and security headers ([ADR 0007](docs/adr/0007-security-headers.md)), WCAG AA contrast fixes, 75 unit tests and 23 end-to-end tests (Playwright + axe) in CI, which was green on `main` at the time of writing ([workflow](.github/workflows/ci.yml)).
+
+**In progress**
+
+- Home page weight and Lighthouse score are not yet within the spec's targets: [#11](https://github.com/proyecto-condor/condor-web/issues/11).
+- Open issues [#1](https://github.com/proyecto-condor/condor-web/issues/1), [#2](https://github.com/proyecto-condor/condor-web/issues/2), [#4](https://github.com/proyecto-condor/condor-web/issues/4), [#6](https://github.com/proyecto-condor/condor-web/issues/6), [#7](https://github.com/proyecto-condor/condor-web/issues/7) and [#8](https://github.com/proyecto-condor/condor-web/issues/8) predate the merged work and have not been closed or updated yet. Pull requests merged on 2026-12-13 delivered most of their scope. No pull request is open.
+
+**Not started / next**
+
+- Deployment: no host or domain is chosen ([spec §7](docs/specs/0001-web-first-scope.md), [#2](https://github.com/proyecto-condor/condor-web/issues/2)).
+- Appeal page (WA-1, WA-2) and the report form connected to the backend with captcha (WR-2, WR-3): [#5](https://github.com/proyecto-condor/condor-web/issues/5).
+- Alert subscriptions for brands (WE-2): [#6](https://github.com/proyecto-condor/condor-web/issues/6).
+- Installation steps with real screenshots (WD-3), once there are installers.
+- Requirement-by-requirement status: [docs/features.md](docs/features.md#requirement-status-as-of-2026-12-13).
+
+**Try it today**
+
+```sh
+pnpm install
+pnpm dev          # http://localhost:5173
+pnpm test         # 75 unit tests
+```
+
+`pnpm build && pnpm test:e2e` runs the browser tests (needs `pnpm exec playwright install chromium`). There is no public site and no installer yet.
+
+**The five repositories**
+
+| Repository                                                            | State as of 2026-12-13, from its GitHub                                                                                                             |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`condor-datos`](https://github.com/proyecto-condor/condor-datos)     | Published: release `v0.2.0` (368 sites); no open issues or pull requests.                                                                           |
+| [`condor-web`](https://github.com/proyecto-condor/condor-web)         | This repository: see above.                                                                                                                         |
+| [`condor-apps`](https://github.com/proyecto-condor/condor-apps)       | Rust workspace with crates for the domain, engine, DNS and FFI; last CI run passed; 6 open issues (Android app, engine, iOS prototype); no release. |
+| [`condor-backend`](https://github.com/proyecto-condor/condor-backend) | Source skeleton (`boot`, `config`, `domain`, `infra`); 12 open issues (ingestion, analysis, distribution, reporting); no release.                   |
+| [`condor-desktop`](https://github.com/proyecto-condor/condor-desktop) | Crate layout (resolver, service, block page, platform); 4 open issues; no release.                                                                  |
 
 ## 📸 Screenshots
 
@@ -178,7 +222,9 @@ flowchart LR
 
 ## 🗺️ Roadmap
 
-- [ ] **Stage 0 · Foundations.** Technical specification, GitHub organization, repositories, rules and assigned issues.
+Stage 0 is done: specifications, organization, repositories, rules and issues exist. Stage 3 has started with the site; the rest has open issues but nothing usable yet (see [Project status](#project-status)).
+
+- [x] **Stage 0 · Foundations.** Technical specification, GitHub organization, repositories, rules and assigned issues.
 - [ ] **Stage 1 · Ingestion.** Detect newly registered domains that impersonate brands and store them in a central repository.
 - [ ] **Stage 2 · AI analyzer.** Visit each suspicious site and decide, with evidence, whether it is fraud or malware.
 - [ ] **Stage 3 · Shield.** Android, iOS and desktop apps that block in the background, plus a site to download them and check links.
