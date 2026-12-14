@@ -1,6 +1,6 @@
 # Spec 0001 · `condor-web` · First scope
 
-> **Status:** draft · **Architecture:** [architecture.md](../architecture.md) · **Contract:** [backend spec](https://github.com/proyecto-condor/condor-backend/blob/main/docs/specs/0001-backend-primer-alcance.md) · **Data:** [condor-datos](https://github.com/proyecto-condor/condor-datos)
+> **Status:** draft · **Architecture:** [architecture.md](../architecture.md) · **Contract:** [backend spec](https://github.com/proyecto-condor/condor-backend/blob/main/docs/specs/0001-backend-first-scope.md) · **Data:** [condor-datos](https://github.com/proyecto-condor/condor-datos)
 
 ## 1. Goal
 
