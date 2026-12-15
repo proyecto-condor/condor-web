@@ -54,12 +54,15 @@ export default function SearchPage() {
     if (initial?.trim()) run(initial)
   }, [initial])
 
-  const submit = (e: FormEvent) => {
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    // From the box and not from state: text typed before the page hydrated never reached it
+    const text = String(new FormData(e.currentTarget).get(QUERY.search) ?? '')
+    setQuery(text)
     const url = new URL(location.href)
-    url.searchParams.set(QUERY.search, query)
+    url.searchParams.set(QUERY.search, text)
     history.replaceState(null, '', url)
-    run(query)
+    run(text)
   }
 
   const domain = result?.entry?.domain ?? result?.domains[0] ?? null
