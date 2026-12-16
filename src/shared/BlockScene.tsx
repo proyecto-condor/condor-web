@@ -24,6 +24,7 @@ export default function BlockScene({ sms, live = false }: { sms: Sms; live?: boo
             <img
               src={brand.logo}
               alt=""
+              loading={live ? undefined : 'lazy'}
               className={
                 brand.bleed ? 'h-full w-full object-cover' : 'h-[72%] w-[72%] object-contain'
               }

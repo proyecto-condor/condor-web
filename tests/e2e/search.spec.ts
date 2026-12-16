@@ -47,6 +47,22 @@ for (const [name, text, domain] of finds) {
   })
 }
 
+test('searches what was typed before the page finished loading', async ({ page }) => {
+  let load = () => {}
+  const held = new Promise<void>((resolve) => (load = resolve))
+  await page.route('**/assets/*.js', async (route) => {
+    await held
+    await route.continue()
+  })
+  await page.goto('/search/', { waitUntil: 'commit' })
+  const box = page.getByRole('searchbox', { name: es.search.label })
+  await box.fill('pagos-emcali.st')
+  load()
+  await page.waitForLoadState('networkidle')
+  await box.press('Enter')
+  await expect(page.locator('output')).toContainText(REPORTED)
+})
+
 test('acceptance criterion 2: the result shows the brand and the source', async ({ page }) => {
   await search(page, finds[0]![1])
   const result = page.locator('section').filter({ has: page.locator('output') })

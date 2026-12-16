@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { renderToString } from 'react-dom/server'
+import { prerender } from 'react-dom/static'
 import Root from './Root'
 import { resolvePage, type PageData } from './resolvePage'
 import { COUNTRY_PATHS, parseRoute } from './routes'
@@ -29,14 +29,13 @@ export function pages(): { path: string; data: PageData }[] {
   ]
 }
 
-export function render(path: string, data: PageData) {
+/** `prerender` and not `renderToString`: it waits for the page's chunk */
+export async function render(path: string, data: PageData) {
   const route = parseRoute(path)
-  return {
-    meta: resolvePage(route, data).meta,
-    html: renderToString(
-      <StrictMode>
-        <Root route={route} data={data} />
-      </StrictMode>,
-    ),
-  }
+  const { prelude } = await prerender(
+    <StrictMode>
+      <Root route={route} data={data} />
+    </StrictMode>,
+  )
+  return { meta: resolvePage(route, data).meta, html: await new Response(prelude).text() }
 }

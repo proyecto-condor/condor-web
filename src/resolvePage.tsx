@@ -1,25 +1,27 @@
-import DownloadsPage from '@/downloads/DownloadsPage'
-import CompaniesPage from '@/companies/CompaniesPage'
 import { companiesMeta } from '@/companies/meta'
-import HowItWorksPage from '@/how-it-works/HowItWorksPage'
 import { howItWorksMeta } from '@/how-it-works/meta'
 import { es } from '@/i18n/es'
 import Home from '@/landing/Home'
-import LearnPage from '@/learn/LearnPage'
 import { learnMeta } from '@/learn/meta'
 import { privacyMeta } from '@/privacy/meta'
-import PrivacyPage from '@/privacy/PrivacyPage'
 import { reportMeta } from '@/report/meta'
-import ReportPage from '@/report/ReportPage'
 import { searchMeta, siteMeta } from '@/search/meta'
-import SearchPage from '@/search/SearchPage'
-import SitePage from '@/search/SitePage'
 import type { SiteIndexEntry } from '@/search/rules/build-index'
 import type { PageMeta } from '@/shared/meta'
 import type { NavPage } from '@/shared/Nav'
 import { PATHS } from '@/shared/paths'
 import type { ReactNode } from 'react'
 import NotFound from './NotFound'
+import {
+  DownloadsPage,
+  CompaniesPage,
+  HowItWorksPage,
+  LearnPage,
+  PrivacyPage,
+  ReportPage,
+  SearchPage,
+  SitePage,
+} from './lazyPages'
 import type { Route } from './routes'
 
 /** What a page needs beyond its route: a site page carries its record (the prerender embeds it in the HTML) */

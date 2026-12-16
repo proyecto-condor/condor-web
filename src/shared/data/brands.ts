@@ -8,11 +8,11 @@ type Sms = keyof typeof es.home.scenes.sms
  * their bank before reading. `sms` = the example message of the phones, when it has one. `bleed` = the logo is an app icon that fills the circle.
  */
 export const BRANDS: { name: string; logo: string; sms?: Sms; bleed?: boolean }[] = [
-  { name: 'Bancolombia', logo: '/impersonated/bancolombia.png', sms: 'bancolombia' },
-  { name: 'Nequi', logo: '/impersonated/nequi.png', sms: 'nequi' },
-  { name: 'DIAN', logo: '/impersonated/dian.png' },
-  { name: 'Emcali', logo: '/impersonated/emcali.png', sms: 'emcali' },
-  { name: 'Davivienda', logo: '/impersonated/davivienda.png' },
+  { name: 'Bancolombia', logo: '/impersonated/bancolombia.webp', sms: 'bancolombia' },
+  { name: 'Nequi', logo: '/impersonated/nequi.webp', sms: 'nequi' },
+  { name: 'DIAN', logo: '/impersonated/dian.webp' },
+  { name: 'Emcali', logo: '/impersonated/emcali.webp', sms: 'emcali' },
+  { name: 'Davivienda', logo: '/impersonated/davivienda.webp' },
   {
     name: 'Banco Pichincha',
     logo: '/impersonated/apps/banco-pichincha.webp',
