@@ -21,3 +21,11 @@ rsync -a --delete dist/ <server>:/var/www/condor/web/
 - sends `security-headers.json` (a test keeps both in sync). nginx `gzip` should cover `text/css application/javascript application/json image/svg+xml`.
 
 The backend's `location ^~ /condor/api/` is longer, so nginx picks it before this one. The site makes no backend call today: reports go to the open data's issue template.
+
+## Automatic deploy
+
+`.github/workflows/deploy.yml` deploys `main` to the OVH server every time CI passes on a push to `main`, and can be run by hand (Actions › Deploy › Run workflow).
+
+- GitHub connects over SSH as `fosebad` with a key that can only run `/usr/local/bin/condor-deploy web` (a forced command in `authorized_keys`, no shell, no forwarding). The script pulls `main`, builds and publishes `dist/` to `/var/www/condor/web/`. One deploy at a time (`flock`).
+- Repo secrets: `DEPLOY_SSH_KEY` (private key), `DEPLOY_KNOWN_HOSTS` (the server's ed25519 host key), `DEPLOY_HOST`, `DEPLOY_USER`.
+- To revoke it, delete the `github-actions-condor-deploy` line from `/home/fosebad/.ssh/authorized_keys` on the server.
