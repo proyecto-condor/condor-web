@@ -45,7 +45,8 @@ See [`CLAUDE.md`](../CLAUDE.md) › Structure, and each folder's `README.md`. La
 - **Fast on a low-end phone with prepaid data.** Everything prerendered; the index (~25 KB gzip) loads only on the first search ([ADR 0002](adr/0002-static-first.md)).
 - **Installers come from GitHub Releases**, with version and SHA-256 shown ([ADR 0003](adr/0003-installers-from-github-releases.md)).
 - **No tracking cookies or third-party analytics.**
-- **Strict CSP and security headers** are listed in `security-headers.json`; `vite preview` sends them so the e2e tests run under the real policy ([ADR 0007](adr/0007-security-headers.md)). No host is chosen or deployed yet.
+- **Strict CSP and security headers** are listed in `security-headers.json`; `vite preview` sends them so the e2e tests run under the real policy ([ADR 0007](adr/0007-security-headers.md)). The nginx config for `judare.com/condor/` sends the same list ([`infra/`](../infra/README.md)).
+- **Any base path.** `SITE_BASE` serves the build under a sub-path; links and `public/` files go through `src/shared/base.ts`, never a bare `/…`.
 - **Site pages are indexable**: whoever searches "¿es seguro pagos-emcali.st?" should find Cóndor. They come from a versioned snapshot of `condor-datos` (`src/search/data/sites.json`, plus the home's counts in `src/shared/data/site-stats.json`); the `refresh-sites` workflow regenerates both daily.
 - **Never a clickable link to a malicious site.** Every reported address is shown defanged; a site page's only external links are its public `https` sources.
 - **Talkia's design language** ([ADR 0006](adr/0006-design-language.md), [`DESIGN.md`](../DESIGN.md)).

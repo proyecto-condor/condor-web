@@ -50,7 +50,7 @@
 
 **Not started / next**
 
-- Deployment: no host or domain is chosen ([spec §7](docs/specs/0001-web-first-scope.md), [#2](https://github.com/proyecto-condor/condor-web/issues/2)).
+- Deployment: the build can be served under `https://judare.com/condor/` (`pnpm build:judare`, nginx config in [`infra/`](infra/README.md)); a permanent host and domain are not chosen ([spec §7](docs/specs/0001-web-first-scope.md), [#2](https://github.com/proyecto-condor/condor-web/issues/2)).
 - Appeal page (WA-1, WA-2) and the report form connected to the backend with captcha (WR-2, WR-3): [#5](https://github.com/proyecto-condor/condor-web/issues/5).
 - Alert subscriptions for brands (WE-2) and the per-brand feed: [#6](https://github.com/proyecto-condor/condor-web/issues/6).
 - Installation steps with real screenshots (WD-3), once there are installers.
@@ -61,10 +61,10 @@
 ```sh
 pnpm install
 pnpm dev          # http://localhost:5173
-pnpm test         # 75 unit tests
+pnpm test         # 88 unit tests
 ```
 
-`pnpm build && pnpm test:e2e` runs the browser tests (needs `pnpm exec playwright install chromium`). There is no public site and no installer yet.
+`pnpm build && pnpm test:e2e` runs the browser tests (needs `pnpm exec playwright install chromium`). `pnpm build:judare` builds the same site for `https://judare.com/condor/`: [deploy](infra/README.md#judarecomcondor). There is no public site and no installer yet.
 
 **The five repositories**
 
