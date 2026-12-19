@@ -4,6 +4,7 @@ import Arrow from '@/ds/Arrow'
 import { PageHero } from '@/ds/Headline'
 import { InkPill } from '@/ds/Pill'
 import SearchBar from '@/ds/SearchBar'
+import { withBase } from '@/shared/base'
 import { PATHS, QUERY } from '@/shared/paths'
 import { useQueryParam } from '@/shared/useQueryParam'
 import Verdict from './components/Verdict'
@@ -68,8 +69,8 @@ export default function SearchPage() {
   const domain = result?.entry?.domain ?? result?.domains[0] ?? null
   const reportHref =
     result?.domains[0] === undefined
-      ? PATHS.report
-      : `${PATHS.report}?${QUERY.report}=${encodeURIComponent(defang(result.domains[0]))}`
+      ? withBase(PATHS.report)
+      : `${withBase(PATHS.report)}?${QUERY.report}=${encodeURIComponent(defang(result.domains[0]))}`
 
   return (
     <>
@@ -101,7 +102,7 @@ export default function SearchPage() {
             <>
               <SiteProps entry={result.entry} />
               <a
-                href={PATHS.site(result.entry.domain)}
+                href={withBase(PATHS.site(result.entry.domain))}
                 className="group mt-6 inline-flex items-center gap-1 rounded-md text-[15px] font-medium text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent/40"
               >
                 {t.seeSite}

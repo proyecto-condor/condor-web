@@ -3,6 +3,7 @@ import SoftPill from '@/ds/SoftPill'
 import { es } from '@/i18n/es'
 import { installers } from '@/shared/downloads/catalog'
 import { detectPlatform, primaryInstaller } from '@/shared/downloads/rules/releases'
+import { withBase } from '@/shared/base'
 import { PATHS } from '@/shared/paths'
 
 const Glyph = ({ children }: { children: React.ReactNode }) => (
@@ -50,7 +51,7 @@ export default function DevicePills() {
           key={platform}
           href={
             (platform === detected && primaryInstaller(installers, platform)?.url) ||
-            PATHS.downloads
+            withBase(PATHS.downloads)
           }
           icon={icon}
         >

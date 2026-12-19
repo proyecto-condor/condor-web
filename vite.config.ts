@@ -16,7 +16,12 @@ const processTitle: Plugin = {
   },
 }
 
+/** Where the site is served: `/` by default, a sub-path such as `/condor/` for judare.com (`pnpm build:judare`) */
+const base = process.env.SITE_BASE ?? '/'
+if (!/^\/([\w-]+\/)*$/.test(base)) throw new Error(`SITE_BASE must start and end with "/": ${base}`)
+
 export default defineConfig({
+  base,
   plugins: [processTitle, react(), tailwindcss()],
   // what the host has to send (§4); the dev server can't: Vite's reload needs inline scripts
   preview: { headers: securityHeaders },

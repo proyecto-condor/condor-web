@@ -1,6 +1,7 @@
 import { es } from '@/i18n/es'
 import Logo from '@/ds/Logo'
 import { useCountryPath } from './country'
+import { withBase } from './base'
 import { LINKS, PATHS } from './paths'
 
 const YEAR = new Date().getFullYear()
@@ -21,19 +22,19 @@ export default function Footer() {
     [
       t.product,
       [
-        [PATHS.search, n.search],
-        [to(PATHS.report), n.report],
-        [to(PATHS.companies), n.companies],
-        [PATHS.downloads, es.downloads.title],
+        [withBase(PATHS.search), n.search],
+        [withBase(to(PATHS.report)), n.report],
+        [withBase(to(PATHS.companies)), n.companies],
+        [withBase(PATHS.downloads), es.downloads.title],
       ],
     ],
     [t.data, [[LINKS.openData, t.openData]]],
     [
       t.project,
       [
-        [PATHS.howItWorks, t.howItWorks],
-        [to(PATHS.learn), t.learn],
-        [PATHS.privacy, t.privacyLink],
+        [withBase(PATHS.howItWorks), t.howItWorks],
+        [withBase(to(PATHS.learn)), t.learn],
+        [withBase(PATHS.privacy), t.privacyLink],
         [LINKS.code, t.code],
         [LINKS.security, t.security],
       ],

@@ -9,6 +9,16 @@ import type { PageMeta } from '../src/shared/meta'
 const DIST = resolve('dist')
 const SSR = resolve('dist-ssr')
 
+/** The site's public address with its base (`https://judare.com/condor`): pages get a canonical URL only with one */
+const SITE_URL = process.env.SITE_URL?.replace(/\/+$/, '')
+if (
+  SITE_URL !== undefined &&
+  `${new URL(SITE_URL).pathname.replace(/\/$/, '')}/` !== (process.env.SITE_BASE ?? '/')
+)
+  throw new Error(
+    `SITE_URL ${SITE_URL} is not served under SITE_BASE ${process.env.SITE_BASE ?? '/'}`,
+  )
+
 /** `src/entry-server.tsx`, as built */
 interface Server {
   pages(): { path: string; data: Record<string, unknown> }[]
@@ -21,13 +31,19 @@ const escapeHtml = (value: string) =>
 /** JSON inside a `<script>`: `<` escaped so no value can close the tag */
 const scriptJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c')
 
-function head(meta: PageMeta): string {
+/** `path`: the address the page is written for (`/ec/report` shares `/report`'s meta) */
+function head(meta: PageMeta, path: string): string {
   const tags = [
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:type" content="website" />`,
   ]
+  if (SITE_URL && path !== '/404') {
+    const url = `${SITE_URL}${path}`
+    tags.push(`<link rel="canonical" href="${escapeHtml(url)}" />`)
+    tags.push(`<meta property="og:url" content="${escapeHtml(url)}" />`)
+  }
   if (meta.jsonLd)
     tags.push(`<script type="application/ld+json">${scriptJson(meta.jsonLd)}</script>`)
   return tags.join('\n    ')
@@ -47,7 +63,7 @@ async function main() {
     const { meta, html } = await server.render(path, data)
     const page = template
       .replace(/<title>.*<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
-      .replace('<!--head-->', head(meta))
+      .replace('<!--head-->', head(meta, path))
       .replace('<!--app-->', html)
       .replace(
         '<!--data-->',

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useCountry } from './country'
 import { APPS } from './data/apps'
+import { withBase } from './base'
 
 /** How many icons a text asks for (its `{}`) */
 const slotsIn = (lines: readonly string[]) => lines.join('').split('{}').length - 1
@@ -16,7 +17,7 @@ function AppSlot({ tick, slot, slots }: { tick: number; slot: number; slots: num
     <span className="relative mx-[0.16em] inline-block h-[0.8em] w-[0.8em] align-[-0.06em]">
       <img
         key={tick}
-        src={app.icon}
+        src={withBase(app.icon)}
         alt=""
         style={{ animationDelay: `${slot * 140}ms` }}
         className="absolute inset-0 h-full w-full animate-tile-in rounded-[0.2em] object-cover shadow-[0_0_0_0.01em_rgba(0,0,0,.08),0_0.05em_0.14em_-0.04em_rgba(0,0,0,.35)] motion-reduce:animate-none"

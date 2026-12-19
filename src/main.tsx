@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import Root from './Root'
 import type { PageData } from './resolvePage'
 import { parseRoute } from './routes'
+import { routeOf } from './shared/base'
 import './index.css'
 
 /** The prerender writes the page's data here (`scripts/prerender.ts`); the same data hydrates the same markup */
@@ -12,7 +13,7 @@ function readPageData(): PageData {
 }
 
 async function start(container: HTMLElement) {
-  const route = parseRoute(location.pathname)
+  const route = parseRoute(routeOf(location.pathname))
   const data = readPageData()
   // `vite dev` serves no prerendered page: a site page finds its record in the index itself
   if (import.meta.env.DEV && route.page === 'site' && !data.site) {

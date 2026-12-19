@@ -1,6 +1,7 @@
 import { es } from '@/i18n/es'
 import Logo from '@/ds/Logo'
 import { brandOf } from './data/brands'
+import { withBase } from './base'
 
 type Sms = keyof typeof es.home.scenes.sms
 
@@ -22,7 +23,7 @@ export default function BlockScene({ sms, live = false }: { sms: Sms; live?: boo
         <header className="flex flex-col items-center border-b border-black/[.06] bg-key pt-11 pb-3">
           <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-white shadow-[0_0_0_1px_rgba(0,0,0,.06)]">
             <img
-              src={brand.logo}
+              src={withBase(brand.logo)}
               alt=""
               loading={live ? undefined : 'lazy'}
               className={
